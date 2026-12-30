@@ -14,6 +14,8 @@ import {
   Save,
   Music,
   Headphones,
+  Maximize,
+  Minimize,
 } from 'lucide-react';
 import {
   CATEGORY_META,
@@ -73,6 +75,9 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
   onSaveTake,
   onUpdateNote,
 }) => {
+  const studioRef = useRef<HTMLDivElement>(null);
+  const [isMaximized, setIsMaximized] = useState(false);
+  const [fullscreenError, setFullscreenError] = useState<string | null>(null);
   const [bpm, setBpm] = useState(initialBpm ?? exercise.defaultBpm);
   const [subdivision, setSubdivision] = useState<1 | 2 | 3 | 4>(exercise.defaultSubdivision);
   const [mode, setMode] = useState<PracticeMode>('metronome');
@@ -693,6 +698,18 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
     }
   };
 
+  const handleToggleTempoPlay = () => {
+    if (isPlaying) {
+      stopTransport();
+      return;
+    }
+    if (modeRef.current === 'wait') {
+      modeRef.current = 'metronome';
+      setMode('metronome');
+    }
+    void startTransport();
+  };
+
   // Compute live run stats
   const evalList = Object.values(evaluations).filter((e) => e.status !== 'pending' && e.status !== 'skipped');
   const inTuneCount = evalList.filter((e) => e.status === 'in-tune').length;
@@ -742,6 +759,45 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
     setBpm((prev) => Math.max(exercise.minBpm, Math.min(exercise.maxBpm, prev + delta)));
   };
 
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      if (document.fullscreenElement !== null) {
+        setIsMaximized(document.fullscreenElement === studioRef.current);
+      } else {
+        setIsMaximized(false);
+      }
+    };
+
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    return () => document.removeEventListener('fullscreenchange', handleFullscreenChange);
+  }, []);
+
+  const toggleMaximized = async () => {
+    setFullscreenError(null);
+    if (isMaximized) {
+      setIsMaximized(false);
+      if (document.fullscreenElement === studioRef.current) {
+        try {
+          await document.exitFullscreen();
+        } catch {
+          setFullscreenError('Could not exit browser fullscreen. Press Escape to leave fullscreen.');
+        }
+      }
+      return;
+    }
+
+    setIsMaximized(true);
+    if (!studioRef.current?.requestFullscreen) {
+      setFullscreenError('Browser fullscreen is unavailable; using expanded view instead.');
+      return;
+    }
+    try {
+      await studioRef.current.requestFullscreen();
+    } catch {
+      setFullscreenError('Could not enter browser fullscreen; using expanded view instead.');
+    }
+  };
+
   // Current exercise navigation
   const currentExercisePos = EXERCISES.findIndex((e) => e.id === exercise.id);
   const prevExercise = currentExercisePos > 0 ? EXERCISES[currentExercisePos - 1] : null;
@@ -770,9 +826,32 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
       : 'text-[#1D4ED8]';
 
   return (
-    <div className="space-y-5">
+    <div
+      ref={studioRef}
+      className={
+        isMaximized
+          ? 'fixed inset-0 z-[60] flex h-screen w-screen flex-col gap-3 overflow-hidden bg-[#F5F6F8] p-3 sm:p-5'
+          : 'space-y-5'
+      }
+    >
+      {isMaximized && (
+        <button
+          type="button"
+          onClick={() => void toggleMaximized()}
+          aria-label="Exit fullscreen"
+          title="Exit fullscreen"
+          className="absolute right-3 top-3 z-30 rounded-lg border border-[#DFE4EC] bg-white p-2 text-[#141821] shadow-sm hover:border-[#94A3B8] sm:right-5 sm:top-5 cursor-pointer"
+        >
+          <Minimize className="h-4 w-4" />
+        </button>
+      )}
+      {fullscreenError && (
+        <div role="alert" className="absolute left-3 top-3 z-30 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900 shadow-sm">
+          {fullscreenError}
+        </div>
+      )}
       {/* Compact Category & Exercise Strip */}
-      <div className="bg-white rounded-xl border border-[#DFE4EC] p-3.5 space-y-2.5 no-print">
+      {!isMaximized && <div className="bg-white rounded-xl border border-[#DFE4EC] p-3.5 space-y-2.5 no-print">
         <div className="flex items-center gap-1 overflow-x-auto pb-0.5">
           {CATEGORY_META.map((cat) => {
             const active = selectedCategory === cat.id;
@@ -815,15 +894,17 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
             );
           })}
         </div>
-      </div>
+      </div>}
 
       {/* Main Two-Zone Practice Stage */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className={isMaximized ? 'flex min-h-0 flex-1' : 'grid grid-cols-1 lg:grid-cols-12 gap-6 items-start'}>
         {/* Left/Main Stage (8 cols): Score + Fingerboard + Cue */}
-        <div className="lg:col-span-8 space-y-5">
-          <div className="bg-white rounded-xl border border-[#DFE4EC] p-5 sm:p-6 print-sheet">
+        <div className={isMaximized ? 'h-full min-h-0 w-full' : 'lg:col-span-8 space-y-5'}>
+          <div className={isMaximized
+            ? 'relative flex h-full min-h-0 flex-col rounded-xl border border-[#DFE4EC] bg-white p-3 shadow-sm sm:p-5 print-sheet'
+            : 'bg-white rounded-xl border border-[#DFE4EC] p-5 sm:p-6 print-sheet'}>
             {/* Exercise Header */}
-            <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-[#ECEFF4]">
+            {!isMaximized && <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-[#ECEFF4]">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2 text-xs text-[#525D70]">
                   <span className={`font-semibold ${levelColorClass}`}>Ex. {exercise.code}</span>
@@ -873,10 +954,19 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
                 >
                   <Printer className="w-4 h-4" />
                 </button>
+                <button
+                  type="button"
+                  onClick={() => void toggleMaximized()}
+                  aria-label="Maximize practice studio"
+                  title="Maximize practice studio"
+                  className="p-2 rounded-lg border border-[#DFE4EC] bg-white text-[#141821] hover:border-[#94A3B8] cursor-pointer"
+                >
+                  <Maximize className="w-4 h-4" />
+                </button>
               </div>
-            </div>
+            </div>}
 
-            {savedNotice && (
+            {!isMaximized && savedNotice && (
               <div className="mt-4 px-3.5 py-2 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-medium text-emerald-800 flex items-center gap-2 no-print">
                 <Check className="w-3.5 h-3.5 shrink-0" />
                 <span>{savedNotice}</span>
@@ -884,7 +974,41 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
             )}
 
             {/* Mode Switcher + Listen Playback + Quick Stats Line */}
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 no-print">
+            <div className={isMaximized
+              ? 'flex shrink-0 flex-col items-center justify-center gap-2 pb-2 no-print'
+              : 'mt-4 flex flex-wrap items-center justify-between gap-3 no-print'}>
+              {isMaximized ? (
+                <>
+                  <div className="flex items-center justify-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handleToggleDemo}
+                      className={`inline-flex items-center gap-1.5 rounded-lg border px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${
+                        isDemoPlaying
+                          ? 'bg-[#141821] border-[#141821] text-white hover:bg-[#232A38]'
+                          : 'bg-white border-[#D7DEEA] text-[#141821] hover:border-[#1D4ED8] hover:text-[#1D4ED8]'
+                      }`}
+                    >
+                      {isDemoPlaying ? <Square className="h-4 w-4 fill-current" /> : <Headphones className="h-4 w-4" />}
+                      <span>{isDemoPlaying ? 'Stop Listening' : 'Listen'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleToggleTempoPlay}
+                      className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold text-white transition-colors cursor-pointer ${
+                        isPlaying ? 'bg-[#141821] hover:bg-[#232A38]' : 'bg-[#1D4ED8] hover:bg-[#1E40AF]'
+                      }`}
+                    >
+                      {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+                      <span>{isPlaying ? 'Pause Tempo' : 'Tempo Plays'}</span>
+                    </button>
+                  </div>
+                  <p className="max-w-3xl px-4 text-center text-sm leading-relaxed text-[#525D70]">
+                    {exercise.description}
+                  </p>
+                </>
+              ) : (
+                <>
               <div className="flex flex-wrap items-center gap-2">
                 <div className="inline-flex items-center p-0.5 rounded-lg bg-[#F1F4F8] border border-[#DFE4EC]">
                   <button
@@ -960,18 +1084,22 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
                   </strong>
                 </span>
               </div>
+                </>
+              )}
             </div>
 
             {/* Eyes-up 4-Beat Count-In Strip above the score (active on start & every loop when toggled on) */}
-            {(mode === 'metronome' || isDemoPlaying) && (countInEnabled || isCountingIn) && (
+            {(isMaximized || mode === 'metronome' || isDemoPlaying) && (countInEnabled || isCountingIn) && (
               <div
-                className={`mt-3 px-4 py-2.5 rounded-lg border flex flex-wrap items-center justify-between gap-3 transition-colors no-print ${
-                  (isPlaying || isDemoPlaying) && isCountingIn
-                    ? 'bg-amber-50 border-amber-300'
-                    : 'bg-[#FAFBFD] border-[#DFE4EC]'
-                }`}
+                className={isMaximized
+                  ? 'flex shrink-0 justify-center py-1 no-print'
+                  : `mt-3 px-4 py-2.5 rounded-lg border flex flex-wrap items-center justify-between gap-3 transition-colors no-print ${
+                      (isPlaying || isDemoPlaying) && isCountingIn
+                        ? 'bg-amber-50 border-amber-300'
+                        : 'bg-[#FAFBFD] border-[#DFE4EC]'
+                    }`}
               >
-                <div className="flex items-center gap-3 min-w-0">
+                {!isMaximized && <div className="flex items-center gap-3 min-w-0">
                   {(isPlaying || isDemoPlaying) && isCountingIn ? (
                     <span className="font-mono text-2xl font-bold leading-none text-amber-700 tabular-nums w-6 text-center">
                       {currentBeatInBar}
@@ -994,7 +1122,7 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
                         : '4-beat count-in before start'}
                     </span>
                   </div>
-                </div>
+                </div>}
 
                 <div className="flex items-center gap-1.5 font-mono text-xs font-semibold">
                   {[1, 2, 3, 4].map((b) => {
@@ -1023,9 +1151,11 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
             )}
 
             {/* Interactive SVG Score Systems */}
-            <div className="mt-4 space-y-2 overflow-x-auto">
+            <div className={isMaximized
+              ? 'flex min-h-0 flex-1 flex-col justify-center gap-2 overflow-auto'
+              : 'mt-4 space-y-2 overflow-x-auto'}>
               {exercise.systems.map((sys, sIdx) => (
-                <div key={sys.id} className="min-w-[680px]">
+                <div key={sys.id} className={isMaximized ? 'w-full shrink-0' : 'min-w-[680px]'}>
                   <ScoreRenderer
                     system={sys}
                     systemStartFlatIndex={systemStartIndices[sIdx] ?? 0}
@@ -1040,7 +1170,7 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
             </div>
 
             {/* Compact Score Legend */}
-            <div className="mt-3 pt-3 border-t border-[#ECEFF4] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#525D70]">
+            {!isMaximized && <div className="mt-3 pt-3 border-t border-[#ECEFF4] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#525D70]">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                 <span><strong className="text-[#141821]">0–4:</strong> Fingers</span>
                 <span><strong className="text-[#141821]">Π / V:</strong> Down / Up bow</span>
@@ -1052,16 +1182,19 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
                 <span className="text-[#B45309]">● Close</span>
                 <span className="text-[#B91C1C]">● Off</span>
               </div>
-            </div>
+            </div>}
 
             {/* Interactive Violin Fingerboard */}
-            <div className="mt-5 pt-4 border-t border-[#ECEFF4] no-print">
+            <div className={isMaximized
+              ? 'fixed bottom-3 right-3 z-20 w-40 rounded-lg border border-[#DFE4EC] bg-white/95 p-1.5 shadow-lg no-print sm:bottom-5 sm:right-5'
+              : 'mt-5 pt-4 border-t border-[#ECEFF4] no-print'}>
               <ViolinFingerboard
                 targetNote={currentTargetNote}
                 livePitch={reading}
                 activeDrone={activeDrone}
                 tuning={progress.tuning}
                 onTuningChange={onTuningChange}
+                compact={isMaximized}
                 showHigherPositions={exercise.id === 'ex3a' || exercise.id === 'ex3b' || exercise.id === 'exi1' || exercise.id === 'exi2'}
                 onStringClick={(p) => audioEngine.playNotePreview(p, progress.temperament, progress.a4Reference)}
               />
@@ -1069,7 +1202,7 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
           </div>
 
           {/* Exercise Notes & Coaching Card */}
-          <div className="bg-white rounded-xl border border-[#DFE4EC] p-5 no-print">
+          {!isMaximized && <div className="bg-white rounded-xl border border-[#DFE4EC] p-5 no-print">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="max-w-xl">
                 <h2 className="text-xs font-semibold text-[#141821]">Practice Focus</h2>
@@ -1089,11 +1222,11 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
                 />
               </div>
             </div>
-          </div>
+          </div>}
         </div>
 
         {/* Right Control Deck (4 cols): Pitch Gauge + Metronome Transport */}
-        <aside className="lg:col-span-4 space-y-5 no-print">
+        {!isMaximized && <aside className="lg:col-span-4 space-y-5 no-print">
           {/* Live Pitch Gauge */}
           <div className="bg-white rounded-xl border border-[#DFE4EC] overflow-hidden">
             {micError && (
@@ -1381,7 +1514,7 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
               <span>Save Take &amp; Log {bpm} BPM</span>
             </button>
           </div>
-        </aside>
+        </aside>}
       </div>
     </div>
   );

@@ -6,6 +6,7 @@ interface ViolinFingerboardProps {
   targetNote: CompiledNoteEvent | null;
   livePitch: PitchReading | null;
   activeDrone: string | null;
+  compact?: boolean;
   showHigherPositions?: boolean;
   onStringClick?: (pitch: string) => void;
   tuning: TuningId;
@@ -19,6 +20,7 @@ export const ViolinFingerboard: React.FC<ViolinFingerboardProps> = ({
   targetNote,
   livePitch,
   activeDrone,
+  compact = false,
   showHigherPositions = false,
   onStringClick,
   tuning,
@@ -48,6 +50,54 @@ export const ViolinFingerboard: React.FC<ViolinFingerboardProps> = ({
     targetNote && targetNote.pitch
       ? resolveFingerboardPosition(targetNote.pitch, targetNote.f, targetNote.pos, targetNote.str, tuning)
       : null;
+
+  if (compact) {
+    const targetX = targetPos && targetPos.semitonesFromOpen > 0
+      ? 12 + ((1 - Math.pow(2, -targetPos.semitonesFromOpen / 12)) /
+          (1 - Math.pow(2, -maxSemitones / 12))) * 136
+      : 12;
+    const targetY = targetPos ? 10 + targetPos.stringIndex * 11.5 : 0;
+
+    return (
+      <svg
+        viewBox="0 0 160 56"
+        className="block h-auto w-full rounded-md"
+        role="img"
+        aria-label={`Fingerboard target ${targetNote?.pitch ?? 'none'}`}
+      >
+        <rect x={3} y={3} width={154} height={50} rx={5} fill="#1E2430" />
+        {[10, 21.5, 33, 44.5].map((y) => (
+          <line key={`string-${y}`} x1={6} y1={y} x2={154} y2={y} stroke="#D6DCE8" strokeOpacity={0.55} strokeWidth={0.7} />
+        ))}
+        {[2, 4, 5, 7].map((semitone) => {
+          const x = 12 + ((1 - Math.pow(2, -semitone / 12)) /
+            (1 - Math.pow(2, -maxSemitones / 12))) * 136;
+          return (
+            <line
+              key={`position-${semitone}`}
+              x1={x}
+              y1={5}
+              x2={x}
+              y2={51}
+              stroke="#FFFFFF"
+              strokeOpacity={0.2}
+              strokeWidth={0.7}
+            />
+          );
+        })}
+        {targetPos && targetPos.semitonesFromOpen <= maxSemitones && (
+          <circle
+            cx={targetX}
+            cy={targetY}
+            r={5}
+            fill={targetNote?.isGhost ? '#FFFFFF' : '#1D4ED8'}
+            stroke={targetNote?.isGhost ? '#60A5FA' : '#FFFFFF'}
+            strokeWidth={1.5}
+          />
+        )}
+      </svg>
+    );
+  }
 
   // Show live pitch dot on the matching string (prefer target string if within range)
   let liveMarker: { x: number; y: number; noteName: string } | null = null;
