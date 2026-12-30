@@ -1157,6 +1157,7 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
               : 'mt-4 space-y-2 overflow-x-auto'}>
               {exercise.systems.map((sys, sIdx) => (
                 <div key={sys.id} className={isMaximized ? 'w-full shrink-0' : 'min-w-[680px]'}>
+                  
                   <ScoreRenderer
                     system={sys}
                     systemStartFlatIndex={systemStartIndices[sIdx] ?? 0}

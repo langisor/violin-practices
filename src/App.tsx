@@ -142,7 +142,7 @@ export default function App() {
             }}
             className="font-display text-lg sm:text-xl font-semibold tracking-tight text-[#141821] whitespace-nowrap shrink-0"
           >
-            Arco Studio
+            Violin Practice Studio
           </a>
 
           {/* Zone 2: 4 clean single-line navigation links */}
@@ -185,6 +185,7 @@ export default function App() {
 
       {/* Main Content Container */}
       <main className="flex-1 max-w-[1360px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-7">
+        
         {activeTab === 'practice' && (
           <PracticeStudio
             exercise={activeExercise}
