@@ -77,6 +77,7 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
 }) => {
   const studioRef = useRef<HTMLDivElement>(null);
   const [isMaximized, setIsMaximized] = useState(false);
+  const [reverseStrings, setReverseStrings] = useState(false);
   const [fullscreenError, setFullscreenError] = useState<string | null>(null);
   const [bpm, setBpm] = useState(initialBpm ?? exercise.defaultBpm);
   const [subdivision, setSubdivision] = useState<1 | 2 | 3 | 4>(exercise.defaultSubdivision);
@@ -1188,6 +1189,18 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
             <div className={isMaximized
               ? 'fixed bottom-3 right-3 z-20 w-40 rounded-lg border border-[#DFE4EC] bg-white/95 p-1.5 shadow-lg no-print sm:bottom-5 sm:right-5'
               : 'mt-5 pt-4 border-t border-[#ECEFF4] no-print'}>
+              <button
+                type="button"
+                aria-pressed={reverseStrings}
+                onClick={() => setReverseStrings((value) => !value)}
+                className={`mb-1.5 w-full rounded-md border px-2 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
+                  reverseStrings
+                    ? 'border-[#1D4ED8] bg-[#EFF6FF] text-[#1D4ED8]'
+                    : 'border-[#D7DEEA] bg-white text-[#525D70] hover:text-[#141821]'
+                }`}
+              >
+                Reverse Strings
+              </button>
               <ViolinFingerboard
                 targetNote={currentTargetNote}
                 livePitch={reading}
@@ -1195,6 +1208,7 @@ export const PracticeStudio: React.FC<PracticeStudioProps> = ({
                 tuning={progress.tuning}
                 onTuningChange={onTuningChange}
                 compact={isMaximized}
+                reverseStrings={reverseStrings}
                 showHigherPositions={exercise.id === 'ex3a' || exercise.id === 'ex3b' || exercise.id === 'exi1' || exercise.id === 'exi2'}
                 onStringClick={(p) => audioEngine.playNotePreview(p, progress.temperament, progress.a4Reference)}
               />

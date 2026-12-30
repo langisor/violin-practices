@@ -7,6 +7,7 @@ interface ViolinFingerboardProps {
   livePitch: PitchReading | null;
   activeDrone: string | null;
   compact?: boolean;
+  reverseStrings?: boolean;
   showHigherPositions?: boolean;
   onStringClick?: (pitch: string) => void;
   tuning: TuningId;
@@ -21,6 +22,7 @@ export const ViolinFingerboard: React.FC<ViolinFingerboardProps> = ({
   livePitch,
   activeDrone,
   compact = false,
+  reverseStrings = false,
   showHigherPositions = false,
   onStringClick,
   tuning,
@@ -44,7 +46,7 @@ export const ViolinFingerboard: React.FC<ViolinFingerboardProps> = ({
   };
 
   // String Y coordinates (G bottom, E top — matching standard player tab view)
-  const stringY = (idx: number) => 128 - idx * 34;
+  const stringY = (idx: number) => reverseStrings ? 26 + idx * 34 : 128 - idx * 34;
 
   const targetPos =
     targetNote && targetNote.pitch
@@ -56,7 +58,11 @@ export const ViolinFingerboard: React.FC<ViolinFingerboardProps> = ({
       ? 12 + ((1 - Math.pow(2, -targetPos.semitonesFromOpen / 12)) /
           (1 - Math.pow(2, -maxSemitones / 12))) * 136
       : 12;
-    const targetY = targetPos ? 10 + targetPos.stringIndex * 11.5 : 0;
+    const targetY = targetPos
+      ? reverseStrings
+        ? 10 + targetPos.stringIndex * 11.5
+        : 44.5 - targetPos.stringIndex * 11.5
+      : 0;
 
     return (
       <svg
