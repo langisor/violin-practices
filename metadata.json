@@ -1,0 +1,6 @@
+{
+  "name": "Arco Studio — G3 Major Violin Practice",
+  "description": "Interactive violin scale and technique studio based on the G3 Major practice sheet, featuring real-time YIN pitch feedback, precision metronome, drone synthesizer, interactive SVG music notation, and BPM progress tracking.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,21 +1,20 @@
-# React + TypeScript + Vite + shadcn/ui
+<div align="center">
+<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
+</div>
 
-This is a template for a new Vite project with React, TypeScript, and shadcn/ui.
+# Run and deploy your AI Studio app
 
-## Adding components
+This contains everything you need to run your app locally.
 
-To add components to your app, run the following command:
+View your app in AI Studio: https://ai.studio/apps/aa49da19-b2c2-4c3b-ba95-9ecc149804d7
 
-```bash
-npx shadcn@latest add button
-```
+## Run Locally
 
-This will place the ui components in the `src/components` directory.
+**Prerequisites:**  Node.js
 
-## Using components
 
-To use the components in your app, import them as follows:
-
-```tsx
-import { Button } from "@/components/ui/button"
-```
+1. Install dependencies:
+   `npm install`
+2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+3. Run the app:
+   `npm run dev`

@@ -1,0 +1,2087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>G3 Major Scale — Complete Violin Metronome Practice Sheet</title>
+<style>
+  :root {
+    --ink: #14171f;
+    --muted: #525b6c;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --border: #d7deea;
+    --paper: #ffffff;
+    --bg: #eef2f7;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 24px 16px 48px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.45;
+  }
+
+  .toolbar {
+    max-width: 960px;
+    margin: 0 auto 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #14171f;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(20, 23, 31, 0.14);
+  }
+  .toolbar-info { font-size: 13px; color: #cbd5e1; }
+  .toolbar-info strong { color: #fff; }
+  .toolbar-actions { display: flex; gap: 10px; }
+
+  .btn {
+    border: none;
+    border-radius: 7px;
+    padding: 9px 15px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--accent);
+    color: #fff;
+    transition: opacity 0.15s;
+  }
+  .btn:hover { opacity: 0.9; }
+  .btn-secondary {
+    background: #334155;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto 28px;
+    background: var(--paper);
+    padding: 32px 38px 28px;
+    border-radius: 6px;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+    position: relative;
+  }
+
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 8px;
+    margin-bottom: 13px;
+  }
+  .title-block h1 {
+    margin: 0;
+    font-size: 20.5px;
+    letter-spacing: -0.02em;
+    font-weight: 800;
+  }
+  .title-block .subtitle {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .meta-badge {
+    text-align: right;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .meta-badge strong {
+    display: block;
+    color: var(--ink);
+    font-size: 12.5px;
+  }
+
+  .principle-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 13px;
+  }
+  .card {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 11px;
+    background: #fafcff;
+  }
+  .card h3 {
+    margin: 0 0 3px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+  }
+  .card p {
+    margin: 0;
+    font-size: 11px;
+    color: #334155;
+  }
+
+  .exercise {
+    margin-bottom: 10px;
+  }
+  .ex-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 2px;
+  }
+  .ex-title {
+    font-size: 12.8px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .ex-tag {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid #bfdbfe;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    margin-left: 6px;
+  }
+  .ex-tag.green {
+    background: #ecfdf5;
+    color: #047857;
+    border-color: #a7f3d0;
+  }
+  .ex-tag.amber {
+    background: #fffbeb;
+    color: #b45309;
+    border-color: #fde68a;
+  }
+  .ex-tag.purple {
+    background: #f5f3ff;
+    color: #6d28d9;
+    border-color: #ddd6fe;
+  }
+  .ex-cue {
+    font-size: 10.8px;
+    color: var(--muted);
+    font-style: italic;
+    text-align: right;
+  }
+
+  .score-wrap svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+  }
+
+  .legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 10.8px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 6px;
+    margin-top: 6px;
+  }
+  .legend-bar span strong { color: var(--ink); }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 15px;
+    margin-top: 10px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.8px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 4px 6px;
+    text-align: center;
+  }
+  th {
+    background: #f1f5f9;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  td.left, th.left { text-align: left; }
+
+  .tracker-grid th { font-size: 9.8px; padding: 3px; }
+  .tracker-grid td { padding: 3px; font-size: 10px; }
+  .box {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border: 1.3px solid #64748b;
+    border-radius: 2px;
+    vertical-align: middle;
+  }
+
+  .page-footer {
+    margin-top: 10px;
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  @page {
+    size: letter portrait;
+    margin: 0.38in;
+  }
+
+  @media print {
+    body {
+      background: #fff;
+      padding: 0;
+    }
+    .toolbar { display: none; }
+    .page {
+      box-shadow: none;
+      margin: 0;
+      padding: 0;
+      max-width: none;
+      border-radius: 0;
+      page-break-after: always;
+    }
+    .page:last-child { page-break-after: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-info">
+    <strong>G3 Major Violin Scale — Complete Practice Sheet</strong> &nbsp;|&nbsp; Pure SVG Engraving (7 Printable Pages)
+  </div>
+  <div class="toolbar-actions">
+    <button class="btn btn-secondary" onclick="downloadHTML()">Download HTML</button>
+    <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+</div>
+
+<!-- ==================== PAGE 1: SUBDIVISION STAIRCASE ==================== -->
+<section class="page">
+  <div class="page-header">
+    <div class="title-block">
+      <h1>G Major Scale (G3) — Violin Subdivision Exercises</h1>
+      <div class="subtitle">Structured after True Metronome's <em>Subdivision Staircase</em> &amp; <em>Galamian Acceleration</em> Method</div>
+    </div>
+    <div class="meta-badge">
+      <strong>Key: G Major (1♯: F♯)</strong>
+      Violin • Range G3–G6 • Start ♩ = 60 BPM
+    </div>
+  </div>
+
+  <div class="principle-strip">
+    <div class="card">
+      <h3>1. Clean Before Fast</h3>
+      <p>Never exceed the tempo where pitch, tone, bow speed, and duration stay 100% even. If a note smudges, slow down.</p>
+    </div>
+    <div class="card">
+      <h3>2. Galamian Subdivision</h3>
+      <p>Hold <strong>60 BPM</strong> steady across <strong>Quarters → Eighths → Triplets → Sixteenths</strong>. Step up by <strong>+2 to +4 BPM</strong> only when clean.</p>
+    </div>
+    <div class="card">
+      <h3>3. Violin Finger Pattern</h3>
+      <p><strong>1st Oct:</strong> High 2nd on G &amp; D (B–C, F♯–G half steps). <strong>2nd Oct:</strong> Low 2nd (↓2) on A, Low 1st &amp; 2nd (↓1, ↓2) on E.</p>
+    </div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div><span class="ex-title">Ex. 1A — Step 1: Quarter Notes (1 note per beat)</span><span class="ex-tag">1 Octave: G3–G4</span></div>
+      <div class="ex-cue">Focus on relaxed bow hold, whole-bow distribution, and ringing open-string resonance.</div>
+    </div>
+    <div class="score-wrap" id="ex1a"></div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div><span class="ex-title">Ex. 1B — Step 2: Eighth Notes (2 notes per beat)</span><span class="ex-tag">Same 60 BPM</span></div>
+      <div class="ex-cue">Avoid the "galloping" trap (1st note longer than 2nd). Keep up-bow &amp; down-bow strokes identical.</div>
+    </div>
+    <div class="score-wrap" id="ex1b"></div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div><span class="ex-title">Ex. 1C — Step 3: Triplets (3 notes per beat)</span><span class="ex-tag">Same 60 BPM</span></div>
+      <div class="ex-cue">Subvocalize "trip-a-let" on every click to shift cleanly from binary eighths to ternary pulse.</div>
+    </div>
+    <div class="score-wrap" id="ex1c"></div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div><span class="ex-title">Ex. 1D — Step 4: Sixteenth Notes (4 notes per beat)</span><span class="ex-tag">Same 60 BPM (4 notes/sec)</span></div>
+      <div class="ex-cue">Top G4 repeated on beat 3 so every 4-note beam group lands cleanly on the metronome click.</div>
+    </div>
+    <div class="score-wrap" id="ex1d"></div>
+  </div>
+
+  <div class="legend-bar">
+    <span><strong>0–4:</strong> Left-hand fingers</span>
+    <span><strong>Π / V:</strong> Down-bow / Up-bow</span>
+    <span><strong>↓1 / ↓2:</strong> Low finger (half-step toward nut)</span>
+    <span><strong>Next Step:</strong> When 1A–1D are clean at 60 BPM, advance by +2 to +4 BPM (62/64 → 68 → 72 BPM).</span>
+  </div>
+
+  <div class="page-footer">
+    <span>Violin Scale Practice Sheet • Key of G Major (G3)</span>
+    <span>Page 1 of 7 — The 1-Octave Subdivision Staircase</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 2: BEGINNER FOUNDATIONS ==================== -->
+<section class="page">
+  <div class="page-header">
+    <div class="title-block">
+      <h1>Beginner Foundations: Pitch, Crossings &amp; Bow Thirds</h1>
+      <div class="subtitle">Build rock-solid 1st-position intonation, clean string pivots, and balanced bow-third leverage</div>
+    </div>
+    <div class="meta-badge">
+      <strong>Beginner Level</strong>
+      1st Position • ♩ = 50–80 BPM
+    </div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div><span class="ex-title">Ex. B1 — Open-String Drone Intonation</span><span class="ex-tag green">Beginner • ♩ = 50–60 BPM</span></div>
+      <div class="ex-cue">Blue notes = open-string drone (D4 or G3). Listen for pure, beatless 5ths, 3rds, and the ending octave.</div>
+    </div>
+    <div class="score-wrap" id="exb1"></div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div><span class="ex-title">Ex. B2 — "Stop-and-Prepare" String Crossings</span><span class="ex-tag green">Beginner • ♩ = 60 BPM</span></div>
+      <div class="ex-cue">During each half rest, stop bow on the string and pivot right elbow cleanly to the next string level.</div>
+    </div>
+    <div class="score-wrap" id="exb2"></div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div><span class="ex-title">Ex. B3 — 4-Note Finger Pattern (Tetrachord) Loops</span><span class="ex-tag green">Beginner • ♩ = 60–80 BPM</span></div>
+      <div class="ex-cue">Loop each bar 4× before moving on. Locks in High 2 (G/D), Low 2 (A), and Low 1 &amp; 2 (E) spacing.</div>
+    </div>
+    <div class="score-wrap" id="exb3"></div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div><span class="ex-title">Ex. B4 — Bow Division by Thirds (Frog 1/3, Middle 1/3, Tip 1/3 &amp; Whole Bow)</span><span class="ex-tag green">Beginner • ♩ = 60 BPM</span></div>
+      <div class="ex-cue">Match tone across different leverage points; then repeat the full scale using only one third at a time.</div>
+    </div>
+    <div class="score-wrap" id="exb4"></div>
+  </div>
+
+  <div class="legend-bar">
+    <span><strong>Blue Hollow Note (B1):</strong> Open string sounded lightly together with stopped note.</span>
+    <span><strong>Frog 1/3 • Mid 1/3 • Tip 1/3 (B4):</strong> Light wrist at frog, relaxed balance in middle, added index weight at tip.</span>
+  </div>
+
+  <div class="page-footer">
+    <span>Violin Scale Practice Sheet • Key of G Major (G3)</span>
+    <span>Page 2 of 7 — Beginner Foundations (B1–B4)</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 3: BROKEN THIRDS & 2/3 OCTAVES ==================== -->
+<section class="page">
+  <div class="page-header">
+    <div class="title-block">
+      <h1>Broken Thirds &amp; Expanding Range (2 &amp; 3 Octaves)</h1>
+      <div class="subtitle">Strengthen left-hand finger independence with broken thirds, then run Galamian acceleration up to 3 octaves</div>
+    </div>
+    <div class="meta-badge">
+      <strong>Beginner → Full Range</strong>
+      Broken 3rds • G3–G5 • G3–G6
+    </div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div><span class="ex-title">Ex. B5 — Broken Thirds (1 Octave: G3–G4)</span><span class="ex-tag green">Beginner • ♩ = 60 BPM</span></div>
+      <div class="ex-cue">Leave lower fingers anchored on the string where possible; keep bow crosses calm between G and D.</div>
+    </div>
+    <div class="score-wrap" id="exb5"></div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div><span class="ex-title">Ex. 2 — Two-Octave G Major Scale (G3–G5)</span><span class="ex-tag">1st Position Across All 4 Strings</span></div>
+      <div class="ex-cue">Run through Quarters → Eighths → Triplets → Sixteenths. Watch the ↓2 (C5) &amp; ↓1/↓2 (F♯5, G5) pattern change.</div>
+    </div>
+    <div class="score-wrap" id="ex2"></div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div><span class="ex-title">Ex. 3A — Three-Octave G Major Scale (G3–G6)</span><span class="ex-tag">Positions I → III → VI</span></div>
+      <div class="ex-cue">Apply full Galamian acceleration (Quarters → 8ths → Triplets → 16ths) at 60–80 BPM without changing click.</div>
+    </div>
+    <div class="score-wrap" id="ex3a-1"></div>
+    <div class="score-wrap" id="ex3a-2" style="margin-top:4px;"></div>
+  </div>
+
+  <div class="legend-bar">
+    <span><strong>I / III / VI:</strong> Left-hand position</span>
+    <span><strong>Range Rule:</strong> Drop BPM temporarily by 8–12 BPM whenever expanding from 1 → 2 → 3 octaves.</span>
+  </div>
+
+  <div class="page-footer">
+    <span>Violin Scale Practice Sheet • Key of G Major (G3)</span>
+    <span>Page 3 of 7 — Broken Thirds &amp; Multi-Octave Range</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 4: INTERMEDIATE 1 & 2 + SHIFT ISOLATION + 4D ==================== -->
+<section class="page">
+  <div class="page-header">
+    <div class="title-block">
+      <h1>Intermediate Shifting &amp; Alternating Bow Speeds</h1>
+      <div class="subtitle">One-string fingerboard mapping, beat-to-"&amp;"-to-beat guide shifts, shift isolation, and asymmetrical bowing</div>
+    </div>
+    <div class="meta-badge">
+      <strong>Intermediate Level</strong>
+      Sul G • Guide Shifts • 4/4 Alt
+    </div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div><span class="ex-title">Ex. I1 — One-String G Major Scale (Sul G: G3–G4 on G String)</span><span class="ex-tag amber">Intermediate 1 • ♩ = 56–68 BPM</span></div>
+      <div class="ex-cue">Play entirely on G string (I ↔ IV pos). Keeps left thumb relaxed and trains vibrato &amp; fingerboard geography.</div>
+    </div>
+    <div class="score-wrap" id="exi1"></div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div><span class="ex-title">Ex. I2 — Rhythmic Guide-Finger Shift Drill (Beat → "&amp;" Slide → Next Beat)</span><span class="ex-tag amber">Intermediate 2 • ♩ = 50–60 BPM</span></div>
+      <div class="ex-cue">Play note on Beat 1, slide blue diamond (♦) on "&amp;" of 1, arrive cleanly on Beat 2; Bar 4 = silent shift.</div>
+    </div>
+    <div class="score-wrap" id="exi2"></div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div><span class="ex-title">Ex. 3B — Breaking Plateaus: 3-Octave Shift Isolation Drills</span><span class="ex-tag">Isolate 4–6 Notes Around Shifts</span></div>
+      <div class="ex-cue">Extract only the position shift; cycle slowly at 52–60 BPM (Ševčík Op. 8 style at 40–50 BPM for hard shifts).</div>
+    </div>
+    <div class="score-wrap" id="ex3b"></div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div><span class="ex-title">Ex. 4D — Alternating Quarter → Two Eighths (4/4)</span><span class="ex-tag">♩ ♫ ♩ ♫ • ♩ = 60–96 BPM</span></div>
+      <div class="ex-cue">Use slow whole-bow on each quarter &amp; quick even half-bows on eighth pairs (also try slurring eighths).</div>
+    </div>
+    <div class="score-wrap" id="ex4d"></div>
+  </div>
+
+  <div class="legend-bar">
+    <span><strong>♦ (Blue Diamond, I2):</strong> Light guide-finger slide on the "&amp;" of Beat 1 to land squarely on Beat 2.</span>
+    <span><strong>--- (Dashed Shift Line):</strong> Release left-hand thumb squeeze during the shift.</span>
+  </div>
+
+  <div class="page-footer">
+    <span>Violin Scale Practice Sheet • Key of G Major (G3)</span>
+    <span>Page 4 of 7 — Intermediate Shifting &amp; Alternating Quarter–Eighth</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 5: RHYTHMIC VARIATIONS & 1-OCTAVE SLURS ==================== -->
+<section class="page">
+  <div class="page-header">
+    <div class="title-block">
+      <h1>Rhythmic Variations &amp; Combined Bow Divisions</h1>
+      <div class="subtitle">Equalize finger independence, build polyrhythmic accent control, and combine 2/4/8 quarter slurs</div>
+    </div>
+    <div class="meta-badge">
+      <strong>4/4 Control Drills</strong>
+      Dotted • Accents • 2/4/8 Slurs
+    </div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div><span class="ex-title">Ex. 4A — Dotted Rhythm: Long–Short</span><span class="ex-tag">♩ = 60–88 BPM</span></div>
+      <div class="ex-cue">Snaps the 2nd &amp; 4th fingers quickly on the short 16th note; eliminates sluggish string crossings.</div>
+    </div>
+    <div class="score-wrap" id="ex4a"></div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div><span class="ex-title">Ex. 4B — Reverse Dotted Rhythm: Short–Long</span><span class="ex-tag">♩ = 60–88 BPM</span></div>
+      <div class="ex-cue">Reverses the snap to the 1st &amp; 3rd fingers to equalize left-hand strength in both directions.</div>
+    </div>
+    <div class="score-wrap" id="ex4b"></div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div><span class="ex-title">Ex. 4C — Accent Patterns (Polyrhythmic Grouping)</span><span class="ex-tag">♩ = 80 BPM Sixteenths</span></div>
+      <div class="ex-cue">Bar 1: Accent every 3rd note (3-against-4 feel). Bar 2: Accent every 5th note (5-against-4 feel).</div>
+    </div>
+    <div class="score-wrap" id="ex4c"></div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div><span class="ex-title">Ex. 4E (Part 1) — Slurred Quarters: 2 + 4 + 8 Combined per Bow (1 Octave)</span><span class="ex-tag">4/4 Quarters Only • ♩ = 60 BPM</span></div>
+      <div class="ex-cue">Divide full bow into halves (2/bow), quarters (4/bow), then eighths (8/bow) at steady tone &amp; contact point.</div>
+    </div>
+    <div class="score-wrap" id="ex4e-1"></div>
+  </div>
+
+  <div class="legend-bar">
+    <span><strong>&gt; (Red Accent):</strong> Bow weight impulse from index finger without tension.</span>
+    <span><strong>Ex. 4E Bow Rule:</strong> Bar 1 = 1/2 bow per note; Bar 2 = 1/4 bow per note; Bars 3–4 = 1/8 bow per note.</span>
+  </div>
+
+  <div class="page-footer">
+    <span>Violin Scale Practice Sheet • Key of G Major (G3)</span>
+    <span>Page 5 of 7 — Dotted Rhythms, Accents &amp; 1-Octave Combined Slurs</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 6: 2-OCTAVE SLURS, BENCHMARKS & TRACKER ==================== -->
+<section class="page">
+  <div class="page-header">
+    <div class="title-block">
+      <h1>2-Octave Slurred Quarters (2/4/8) &amp; Tempo Benchmarks</h1>
+      <div class="subtitle">Sustain smooth string crossings inside 8-quarter slurs and track Suzuki, Kreutzer, Flesch &amp; exam targets</div>
+    </div>
+    <div class="meta-badge">
+      <strong>Mastery &amp; Logging</strong>
+      +2 to +4 BPM Increments
+    </div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div><span class="ex-title">Ex. 4E (Part 2) — Extended 2-Octave Combined 2 / 4 / 8 Quarter Slurs (G3–G5)</span><span class="ex-tag">4/4 Quarters Only • ♩ = 60–84 BPM</span></div>
+      <div class="ex-cue">Cross string levels smoothly inside the 8-quarter slurs (Bars 3–4 up-bow, Bars 5–6 down-bow) without tone drop.</div>
+    </div>
+    <div class="score-wrap" id="ex4e-2a"></div>
+    <div class="score-wrap" id="ex4e-2b" style="margin-top:4px;"></div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <h3 style="font-size:11.5px; margin:0 0 5px;">Violin Method &amp; Exam BPM Targets</h3>
+      <table>
+        <thead>
+          <tr><th class="left">Standard / Level</th><th>Application</th><th>Target BPM</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="left"><strong>Suzuki Book 1–3</strong></td><td>Quarter-note scales</td><td>60 – 72 BPM</td></tr>
+          <tr><td class="left"><strong>Intermediate (Suz. 4–6 / Kreutzer)</strong></td><td>Galamian accel. → 16ths</td><td>60 – 80 BPM</td></tr>
+          <tr><td class="left"><strong>Advanced (Flesch / Concert)</strong></td><td>Galamian accel. → 16ths</td><td>80 – 108 BPM</td></tr>
+          <tr><td class="left"><strong>Professional Audition</strong></td><td>3-oct scales in 16ths</td><td>108 – 144 BPM</td></tr>
+          <tr><td class="left">ABRSM Grade 1 / Grade 3</td><td>Eighth notes (2/beat)</td><td>60–80 / 80–100</td></tr>
+          <tr><td class="left">ABRSM Grade 5 / Grade 8</td><td>8ths / 16ths (4/beat)</td><td>100–120 / 120+</td></tr>
+          <tr><td class="left">RCM Level 1–2 / Level 5–6</td><td>8ths / 16ths</td><td>60–72 / 88–108</td></tr>
+          <tr><td class="left">RCM Level 9–10 / ARCT</td><td>Sixteenths (4/beat)</td><td>108–132 / 132–144</td></tr>
+        </tbody>
+      </table>
+
+      <div class="card" style="margin-top:8px;">
+        <h3>Daily 15-Minute Violin Metronome Routine</h3>
+        <p><strong>1–3 min:</strong> V1 (Long Tones 40–50) + B4 (Bow Thirds 60 BPM)<br>
+           <strong>4–7 min:</strong> B1/B2/B5 or 1A–1D Staircase (+2 to +4 BPM steps)<br>
+           <strong>8–11 min:</strong> V2 (Vibrato 2→5/beat) + V3 (Trills) or I1/I2 (Shifting)<br>
+           <strong>12–15 min:</strong> V4 (80 BPM Détaché), 4D (♩ ♫), or 4E (2/4/8 Slurs)</p>
+      </div>
+    </div>
+
+    <div>
+      <h3 style="font-size:11.5px; margin:0 0 5px;">Progress Log (+2 / +4 BPM Climb)</h3>
+      <table class="tracker-grid">
+        <thead>
+          <tr><th>BPM</th><th>♩–♬</th><th>B1–5</th><th>I1–2</th><th>4D/E</th><th>V1–2</th><th>V3–4</th><th>V5</th></tr>
+        </thead>
+        <tbody id="tracker-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Violin Scale Practice Sheet • Key of G Major (G3)</span>
+    <span>Page 6 of 7 — Extended Bow Slurs, Violin Targets &amp; Tempo Log</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 7: LONG TONES, VIBRATO, TRILLS, DETACHE, ORCHESTRA ==================== -->
+<section class="page">
+  <div class="page-header">
+    <div class="title-block">
+      <h1>Tone, Measured Vibrato, Trills, Détaché &amp; Orchestra Prep</h1>
+      <div class="subtitle">Violin-specific metronome drills from <em>Metronome Tips for Violin and String Players</em></div>
+    </div>
+    <div class="meta-badge">
+      <strong>Right &amp; Left Mastery</strong>
+      40–96 BPM • Kreutzer • Orchestra
+    </div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div><span class="ex-title">Ex. V1 — Open-String Long Tones (Straight Bow &amp; Resonance)</span><span class="ex-tag purple">Tone • ♩ = 40–50 BPM</span></div>
+      <div class="ex-cue">One full, steady bow per beat (G3, D4, A4, E5). Keep bow parallel to bridge with an unforced, ringing core.</div>
+    </div>
+    <div class="score-wrap" id="exv1"></div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div><span class="ex-title">Ex. V2 — Measured Vibrato Development (2 → 3 → 4 → 5 Oscillations per Beat)</span><span class="ex-tag purple">Vibrato • ♩ = 60 → 80 BPM</span></div>
+      <div class="ex-cue">Stopped notes only (no open strings). Count exact forward–back cycles per click from 2 Hz up to 5–7 Hz.</div>
+    </div>
+    <div class="score-wrap" id="exv2"></div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div><span class="ex-title">Ex. V3 — Metered G Major Trills (Kreutzer No. 2 Style)</span><span class="ex-tag purple">Trills • ♩ = 60 BPM</span></div>
+      <div class="ex-cue">Bar 1: Strict 4-note (16th) alternations. Bars 2–4: Continuous trills with steady 6–8 notes/beat across strings.</div>
+    </div>
+    <div class="score-wrap" id="exv3"></div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div><span class="ex-title">Ex. V4 — Even Détaché String Crossings (Kreutzer No. 8 Style)</span><span class="ex-tag purple">Détaché • ♩ = 80 BPM</span></div>
+      <div class="ex-cue">Middle third of bow: identical bow length, speed, and contact point on every single eighth note.</div>
+    </div>
+    <div class="score-wrap" id="exv4"></div>
+  </div>
+
+  <div class="exercise">
+    <div class="ex-header">
+      <div><span class="ex-title">Ex. V5 — Orchestra Prep: Counting Rests &amp; Precision Entrances</span><span class="ex-tag purple">Ensemble • ♩ = 72–96 BPM</span></div>
+      <div class="ex-cue">Keep metronome running silently through rests; breathe on the beat before entering cleanly on Beat 3, 2, or 4.</div>
+    </div>
+    <div class="score-wrap" id="exv5"></div>
+  </div>
+
+  <div class="legend-bar">
+    <span><strong>V2 Waves:</strong> 2 osc/beat (wide, relaxed) → 3 osc/beat → 4 osc/beat (warm) → 4–5 at 80 BPM (target 5–7 Hz).</span>
+    <span><strong>V3 Trill Rule:</strong> Raise BPM only when trill finger drop &amp; lift feel identical on G, D, A, and E strings.</span>
+  </div>
+
+  <div class="page-footer">
+    <span>Violin Scale Practice Sheet • Key of G Major (G3)</span>
+    <span>Page 7 of 7 — Tone, Vibrato, Trills, Détaché &amp; Orchestra Entrances</span>
+  </div>
+</section>
+
+<script>
+// ==================== PURE SVG MUSIC ENGRAVER ====================
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const STAFF_STEP = 4.5; // half-space in px (staff height = 36px)
+
+  const LETTER_BASE = { C: -2, D: -1, E: 0, F: 1, G: 2, A: 3, B: 4 };
+  function pitchToStep(pitch) {
+    const m = /^([A-G])([#b]?)(\d)$/.exec(pitch);
+    if (!m) return 0;
+    const oct = parseInt(m[3], 10);
+    return LETTER_BASE[m[1]] + (oct - 4) * 7;
+  }
+
+  function el(tag, attrs, parent) {
+    const node = document.createElementNS(NS, tag);
+    for (const k in attrs) node.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  function drawTrebleClef(svg, x, staffTop) {
+    const g = el("g", { transform: `translate(${x}, ${staffTop})` }, svg);
+    el("path", {
+      d: "M 14.5 29.5 C 10.5 29.5, 9.2 24.5, 11.5 21.5 C 14.2 18.2, 20.5 19.5, 22.0 25.2 C 23.5 31.2, 18.5 36.2, 11.5 36.2 C 4.5 36.2, 1.5 29.5, 3.2 21.5 C 5.2 12.0, 17.5 3.5, 18.5 -8.0 C 19.2 -15.5, 15.8 -19.5, 13.0 -18.5 C 10.2 -17.5, 9.8 -10.5, 11.2 -1.0 L 16.0 41.0 C 16.6 46.8, 13.5 50.5, 9.5 49.5 C 6.8 48.8, 6.2 45.8, 8.2 44.5",
+      fill: "none",
+      stroke: "#14171f",
+      "stroke-width": "2.15",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+    }, g);
+    el("circle", { cx: "8.8", cy: "46.2", r: "2.3", fill: "#14171f" }, g);
+    el("path", {
+      d: "M 17.8 -12.0 C 18.5 -4.0, 7.5 7.5, 4.5 19.5",
+      fill: "none",
+      stroke: "#14171f",
+      "stroke-width": "1.2",
+      "stroke-linecap": "round"
+    }, g);
+  }
+
+  function drawSharp(svg, x, y) {
+    const g = el("g", { transform: `translate(${x}, ${y})` }, svg);
+    el("line", { x1: -2.2, y1: -9.5, x2: -2.2, y2: 10.5, stroke: "#14171f", "stroke-width": "1.25" }, g);
+    el("line", { x1: 2.2, y1: -10.5, x2: 2.2, y2: 9.5, stroke: "#14171f", "stroke-width": "1.25" }, g);
+    el("line", { x1: -5, y1: -2.5, x2: 5, y2: -5.2, stroke: "#14171f", "stroke-width": "2.4" }, g);
+    el("line", { x1: -5, y1: 4.8, x2: 5, y2: 2.1, stroke: "#14171f", "stroke-width": "2.4" }, g);
+  }
+
+  function drawTimeSig(svg, x, staffTop, topNum, botNum) {
+    const t1 = el("text", {
+      x, y: staffTop + 16.5,
+      "font-family": "Georgia, 'Times New Roman', serif",
+      "font-size": "21",
+      "font-weight": "700",
+      "text-anchor": "middle",
+      fill: "#14171f"
+    }, svg);
+    t1.textContent = topNum;
+    const t2 = el("text", {
+      x, y: staffTop + 34.5,
+      "font-family": "Georgia, 'Times New Roman', serif",
+      "font-size": "21",
+      "font-weight": "700",
+      "text-anchor": "middle",
+      fill: "#14171f"
+    }, svg);
+    t2.textContent = botNum;
+  }
+
+  function drawTempoMark(svg, x, y, bpm, label) {
+    const g = el("g", { transform: `translate(${x}, ${y})` }, svg);
+    el("ellipse", {
+      cx: 0, cy: 0, rx: 3.8, ry: 2.7,
+      transform: "rotate(-20)",
+      fill: "#14171f"
+    }, g);
+    el("line", { x1: 3.4, y1: -0.5, x2: 3.4, y2: -13, stroke: "#14171f", "stroke-width": "1.3" }, g);
+    const txt = el("text", {
+      x: 8, y: 1.5,
+      "font-size": "10.8",
+      "font-weight": "700",
+      fill: "#14171f"
+    }, g);
+    txt.textContent = `= ${bpm}${label ? "  " + label : ""}`;
+  }
+
+  function drawNotehead(svg, x, y, hollow, strokeCol) {
+    const col = strokeCol || "#14171f";
+    el("ellipse", {
+      cx: x, cy: y, rx: 5.2, ry: 3.65,
+      transform: `rotate(-20 ${x} ${y})`,
+      fill: hollow ? "#ffffff" : col,
+      stroke: col,
+      "stroke-width": hollow ? "1.7" : "0.6"
+    }, svg);
+  }
+
+  function drawDiamondHead(svg, x, y, strokeCol) {
+    const col = strokeCol || "#1d4ed8";
+    el("polygon", {
+      points: `${x},${y - 4.3} ${x + 5.4},${y} ${x},${y + 4.3} ${x - 5.4},${y}`,
+      fill: "#ffffff",
+      stroke: col,
+      "stroke-width": "1.6"
+    }, svg);
+  }
+
+  function drawRest(svg, x, staffTop, type, cue) {
+    if (type === "w") {
+      // Whole rest hangs below 4th line (staffTop + 9)
+      el("rect", {
+        x: x - 7, y: staffTop + 9,
+        width: 14, height: 4.8,
+        fill: "#14171f"
+      }, svg);
+    } else if (type === "h") {
+      // Half rest sits on 3rd line (staffTop + 18)
+      el("rect", {
+        x: x - 6.5, y: staffTop + 13.5,
+        width: 13, height: 4.5,
+        fill: "#14171f"
+      }, svg);
+    } else if (type === "q") {
+      el("path", {
+        d: `M ${x - 2} ${staffTop + 8} L ${x + 3} ${staffTop + 14} L ${x - 2.5} ${staffTop + 19} L ${x + 2.5} ${staffTop + 24} C ${x - 2} ${staffTop + 25}, ${x - 3.5} ${staffTop + 29}, ${x + 1} ${staffTop + 31}`,
+        fill: "none",
+        stroke: "#14171f",
+        "stroke-width": "2.1",
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round"
+      }, svg);
+    }
+    if (cue) {
+      const cTxt = el("text", {
+        x, y: staffTop - 11,
+        "font-size": "9.3",
+        "font-weight": "700",
+        "text-anchor": "middle",
+        fill: "#6d28d9"
+      }, svg);
+      cTxt.textContent = cue;
+    }
+  }
+
+  function drawVibratoWave(svg, x, y, cycles, label) {
+    const w = 52;
+    const step = w / (cycles * 2);
+    let d = `M ${x - 6} ${y}`;
+    for (let i = 0; i < cycles * 2; i++) {
+      const cx = x - 6 + i * step + step * 0.5;
+      const ex = x - 6 + (i + 1) * step;
+      const cy = y + (i % 2 === 0 ? -3.6 : 3.6);
+      d += ` Q ${cx} ${cy} ${ex} ${y}`;
+    }
+    el("path", {
+      d,
+      fill: "none",
+      stroke: "#6d28d9",
+      "stroke-width": "1.55",
+      "stroke-linecap": "round"
+    }, svg);
+    if (label) {
+      const t = el("text", {
+        x: x + w * 0.42, y: y - 7,
+        "font-size": "9.2",
+        "font-weight": "700",
+        "text-anchor": "middle",
+        fill: "#6d28d9"
+      }, svg);
+      t.textContent = label;
+    }
+  }
+
+  function drawTrill(svg, x, y, width, label) {
+    const tr = el("text", {
+      x: x - 4, y: y,
+      "font-family": "Georgia, serif",
+      "font-style": "italic",
+      "font-weight": "700",
+      "font-size": "13",
+      fill: "#14171f"
+    }, svg);
+    tr.textContent = "tr";
+    const startX = x + 10;
+    const cycles = Math.max(3, Math.floor(width / 8));
+    const step = (width - 10) / (cycles * 2);
+    let d = `M ${startX} ${y - 3}`;
+    for (let i = 0; i < cycles * 2; i++) {
+      const cx = startX + i * step + step * 0.5;
+      const ex = startX + (i + 1) * step;
+      const cy = (y - 3) + (i % 2 === 0 ? -2.8 : 2.8);
+      d += ` Q ${cx} ${cy} ${ex} ${y - 3}`;
+    }
+    el("path", { d, fill: "none", stroke: "#14171f", "stroke-width": "1.2" }, svg);
+    if (label) {
+      const l = el("text", {
+        x: x + width * 0.5, y: y - 10,
+        "font-size": "9",
+        "font-weight": "700",
+        "text-anchor": "middle",
+        fill: "#6d28d9"
+      }, svg);
+      l.textContent = label;
+    }
+  }
+
+  function drawLedgers(svg, x, step, staffTop) {
+    if (step <= -2) {
+      for (let s = -2; s >= step; s -= 2) {
+        const ly = staffTop + (8 - s) * STAFF_STEP;
+        el("line", { x1: x - 8.5, y1: ly, x2: x + 8.5, y2: ly, stroke: "#14171f", "stroke-width": "1.1" }, svg);
+      }
+    }
+    if (step >= 10) {
+      for (let s = 10; s <= step; s += 2) {
+        const ly = staffTop + (8 - s) * STAFF_STEP;
+        el("line", { x1: x - 8.5, y1: ly, x2: x + 8.5, y2: ly, stroke: "#14171f", "stroke-width": "1.1" }, svg);
+      }
+    }
+  }
+
+  function drawBow(svg, x, y, bow) {
+    if (bow === "down") {
+      const g = el("g", { transform: `translate(${x}, ${y})` }, svg);
+      el("line", { x1: -4, y1: -6, x2: -4, y2: 1, stroke: "#1d4ed8", "stroke-width": "1.3" }, g);
+      el("line", { x1: 4, y1: -6, x2: 4, y2: 1, stroke: "#1d4ed8", "stroke-width": "1.3" }, g);
+      el("line", { x1: -4.5, y1: -6, x2: 4.5, y2: -6, stroke: "#1d4ed8", "stroke-width": "2.6" }, g);
+    } else if (bow === "up") {
+      el("path", {
+        d: `M ${x - 4} ${y - 7} L ${x} ${y + 1} L ${x + 4} ${y - 7}`,
+        fill: "none",
+        stroke: "#1d4ed8",
+        "stroke-width": "1.45",
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round"
+      }, svg);
+    }
+  }
+
+  function drawAccent(svg, x, y) {
+    el("path", {
+      d: `M ${x - 5} ${y - 3.2} L ${x + 4.5} ${y} L ${x - 5} ${y + 3.2}`,
+      fill: "none",
+      stroke: "#dc2626",
+      "stroke-width": "1.6",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+    }, svg);
+  }
+
+  function drawBarline(svg, x, staffTop, type) {
+    const y1 = staffTop;
+    const y2 = staffTop + 36;
+    if (type === "repeat-end") {
+      el("line", { x1: x - 5, y1, x2: x - 5, y2, stroke: "#14171f", "stroke-width": "1.1" }, svg);
+      el("line", { x1: x, y1, x2: x, y2, stroke: "#14171f", "stroke-width": "3.2" }, svg);
+      el("circle", { cx: x - 10, cy: staffTop + 13.5, r: 1.8, fill: "#14171f" }, svg);
+      el("circle", { cx: x - 10, cy: staffTop + 22.5, r: 1.8, fill: "#14171f" }, svg);
+    } else if (type === "final") {
+      el("line", { x1: x - 5, y1, x2: x - 5, y2, stroke: "#14171f", "stroke-width": "1.1" }, svg);
+      el("line", { x1: x, y1, x2: x, y2, stroke: "#14171f", "stroke-width": "3.2" }, svg);
+    } else {
+      el("line", { x1: x, y1, x2: x, y2, stroke: "#14171f", "stroke-width": "1.1" }, svg);
+    }
+  }
+
+  function drawSlur(svg, slice, slurCfg) {
+    if (!slice.length) return;
+    const first = slice[0];
+    const last = slice[slice.length - 1];
+    const place = slurCfg.place || "below";
+    const x1 = first.x;
+    const x2 = last.x;
+
+    if (place === "below") {
+      const clears = slice.map(n => {
+        const stemUp = n.group ? n.group._stemUp : (n.step < 4);
+        return stemUp ? (n.y + 8.5) : (n.y + 32);
+      });
+      const y1 = clears[0];
+      const y2 = clears[clears.length - 1];
+      const maxBot = Math.max(...clears);
+      const apex = maxBot + (slice.length >= 6 ? 15 : 11);
+      const cy = 2 * apex - 0.5 * (y1 + y2);
+      const cx = (x1 + x2) / 2;
+
+      el("path", {
+        d: `M ${x1} ${y1} Q ${cx} ${cy - 0.6} ${x2} ${y2} Q ${cx} ${cy + 2.6} ${x1} ${y1} Z`,
+        fill: "#14171f"
+      }, svg);
+
+      if (slurCfg.label) {
+        const lbl = el("text", {
+          x: cx, y: apex + 13,
+          "font-size": "10",
+          "font-weight": "700",
+          "text-anchor": "middle",
+          fill: "#1d4ed8"
+        }, svg);
+        lbl.textContent = slurCfg.label;
+      }
+    } else {
+      const clears = slice.map(n => {
+        const stemUp = n.group ? n.group._stemUp : (n.step < 4);
+        return stemUp ? (n.y - 32) : (n.y - 8.5);
+      });
+      const y1 = clears[0];
+      const y2 = clears[clears.length - 1];
+      const minTop = Math.min(...clears);
+      const apex = minTop - (slice.length >= 6 ? 15 : 11);
+      const cy = 2 * apex - 0.5 * (y1 + y2);
+      const cx = (x1 + x2) / 2;
+
+      el("path", {
+        d: `M ${x1} ${y1} Q ${cx} ${cy - 2.6} ${x2} ${y2} Q ${cx} ${cy + 0.6} ${x1} ${y1} Z`,
+        fill: "#14171f"
+      }, svg);
+
+      if (slurCfg.label) {
+        const lbl = el("text", {
+          x: cx, y: apex - 5,
+          "font-size": "10",
+          "font-weight": "700",
+          "text-anchor": "middle",
+          fill: "#1d4ed8"
+        }, svg);
+        lbl.textContent = slurCfg.label;
+      }
+    }
+  }
+
+  function renderScore(containerId, cfg) {
+    const container = document.getElementById(containerId);
+    const width = 940;
+    const topPad = cfg.topPad || 52;
+    const bottomPad = cfg.bottomPad || 44;
+    const staffTop = topPad;
+    const height = staffTop + 36 + bottomPad;
+
+    const svg = el("svg", { viewBox: `0 0 ${width} ${height}` }, container);
+
+    for (let i = 0; i < 5; i++) {
+      const y = staffTop + i * 9;
+      el("line", { x1: 6, y1: y, x2: width - 6, y2: y, stroke: "#2b3240", "stroke-width": "1.05" }, svg);
+    }
+    el("line", { x1: 6, y1: staffTop, x2: 6, y2: staffTop + 36, stroke: "#14171f", "stroke-width": "1.4" }, svg);
+
+    let cursor = 16;
+    drawTrebleClef(svg, cursor, staffTop);
+    cursor += 32;
+
+    drawSharp(svg, cursor, staffTop);
+    cursor += 15;
+
+    if (cfg.timeSig) {
+      drawTimeSig(svg, cursor + 6, staffTop, cfg.timeSig[0], cfg.timeSig[1]);
+      cursor += 24;
+    } else {
+      cursor += 8;
+    }
+
+    if (cfg.tempo) {
+      drawTempoMark(svg, cursor + 4, staffTop - 32, cfg.tempo.bpm, cfg.tempo.label);
+    }
+
+    const startX = cursor + 14;
+    const endX = width - 14;
+    const totalAvail = endX - startX;
+
+    const weights = cfg.measures.map(m => m.weight || m.items.reduce((acc, it) => acc + (it.notes ? it.notes.length : 1), 0));
+    const totalWeight = weights.reduce((a, b) => a + b, 0);
+
+    const allNoteInfos = [];
+    let mX = startX;
+
+    cfg.measures.forEach((m, mIdx) => {
+      const mW = (weights[mIdx] / totalWeight) * totalAvail;
+      const barEndX = mX + mW;
+
+      if (m.zone) {
+        const zTxt = el("text", {
+          x: mX + 10, y: staffTop - 44,
+          "font-size": "9.5",
+          "font-weight": "700",
+          fill: m.zoneColor || "#047857"
+        }, svg);
+        zTxt.textContent = m.zone;
+      }
+
+      const slots = [];
+      m.items.forEach(item => {
+        if (item.notes) {
+          item.notes.forEach(n => slots.push({ note: n, group: item }));
+        } else {
+          slots.push({ note: item, group: null });
+        }
+      });
+
+      const padL = 16;
+      const padR = 16;
+      const usableW = mW - padL - padR;
+
+      const noteInfos = [];
+      slots.forEach((slot, sIdx) => {
+        const nx = slots.length === 1
+          ? (slot.note.rest === "w" ? mX + mW * 0.5 : mX + mW * 0.38)
+          : mX + padL + (sIdx / Math.max(1, slots.length - 1)) * usableW;
+        if (slot.note.rest) {
+          drawRest(svg, nx, staffTop, slot.note.rest, slot.note.cue);
+          return;
+        }
+        const step = pitchToStep(slot.note.p);
+        const ny = staffTop + (8 - step) * STAFF_STEP;
+        const ni = { ...slot.note, group: slot.group, x: nx, y: ny, step };
+        noteInfos.push(ni);
+        allNoteInfos.push(ni);
+      });
+
+      const groupsMap = new Map();
+      noteInfos.forEach(ni => {
+        if (ni.group) {
+          if (!groupsMap.has(ni.group)) groupsMap.set(ni.group, []);
+          groupsMap.get(ni.group).push(ni);
+        }
+      });
+
+      noteInfos.forEach(ni => {
+        drawLedgers(svg, ni.x, ni.step, staffTop);
+        const hollow = ni.dur === "w" || ni.dur === "h" || ni.dur === "hd";
+
+        let droneY = null;
+        if (ni.drone) {
+          const dStep = pitchToStep(ni.drone);
+          droneY = staffTop + (8 - dStep) * STAFF_STEP;
+          drawLedgers(svg, ni.x, dStep, staffTop);
+          drawNotehead(svg, ni.x, droneY, hollow, "#1d4ed8");
+        }
+
+        if (ni.ghost) {
+          drawDiamondHead(svg, ni.x, ni.y, "#1d4ed8");
+        } else {
+          drawNotehead(svg, ni.x, ni.y, hollow);
+        }
+
+        if (ni.dot) {
+          const dotY = (ni.step % 2 === 0) ? ni.y - 2.2 : ni.y;
+          el("circle", { cx: ni.x + 8.5, cy: dotY, r: 1.7, fill: "#14171f" }, svg);
+        }
+
+        if (!ni.group && ni.dur !== "w") {
+          const topY = droneY !== null ? Math.min(ni.y, droneY) : ni.y;
+          const botY = droneY !== null ? Math.max(ni.y, droneY) : ni.y;
+          const stemUp = ni.step < 4;
+          const stemX = stemUp ? ni.x + 4.8 : ni.x - 4.8;
+          const stemStartY = stemUp ? botY : topY;
+          const stemEndY = stemUp ? topY - 28 : botY + 28;
+          el("line", { x1: stemX, y1: stemStartY, x2: stemX, y2: stemEndY, stroke: "#14171f", "stroke-width": "1.25" }, svg);
+        }
+
+        const highRefY = droneY !== null ? Math.min(ni.y, droneY) : ni.y;
+
+        if (ni.pos) {
+          const posY = Math.min(staffTop - 22, highRefY - 36);
+          const badge = el("text", {
+            x: ni.x, y: posY,
+            "font-size": "10.5",
+            "font-weight": "800",
+            "text-anchor": "middle",
+            fill: "#b91c1c"
+          }, svg);
+          badge.textContent = ni.pos;
+        }
+
+        if (ni.f !== undefined) {
+          const highClear = Math.min(staffTop - 10, highRefY - 16);
+          const fText = el("text", {
+            x: ni.x,
+            y: ni.group ? highClear - 10 : highClear,
+            "font-size": "10.5",
+            "font-weight": "700",
+            "text-anchor": "middle",
+            fill: ni.ghost ? "#1d4ed8" : "#1e293b"
+          }, svg);
+          fText.textContent = ni.f;
+        }
+
+        if (ni.bow) {
+          const bowY = Math.min(staffTop - 24, highRefY - 38);
+          drawBow(svg, ni.x, bowY, ni.bow);
+        }
+
+        if (ni.vib) {
+          drawVibratoWave(svg, ni.x, staffTop - 23, ni.vib.cycles, ni.vib.label);
+        }
+
+        if (ni.trill) {
+          drawTrill(svg, ni.x, staffTop - 23, ni.trill.w || 58, ni.trill.label);
+        }
+
+        if (ni.acc && !ni.group) {
+          const stemUp = ni.step < 4;
+          const accY = stemUp ? ni.y + 11.5 : ni.y - 11.5;
+          drawAccent(svg, ni.x, accY);
+        }
+
+        if (ni.str) {
+          const sTxt = el("text", {
+            x: ni.x, y: staffTop + 56,
+            "font-size": "9.5",
+            "font-weight": "700",
+            "text-anchor": "middle",
+            fill: "#475569"
+          }, svg);
+          sTxt.textContent = ni.str;
+        }
+      });
+
+      groupsMap.forEach((arr, grp) => {
+        const avgStep = arr.reduce((a, b) => a + b.step, 0) / arr.length;
+        const stemUp = avgStep < 4;
+        grp._stemUp = stemUp;
+
+        const first = arr[0];
+        const last = arr[arr.length - 1];
+        const dx = Math.max(1, last.x - first.x);
+
+        const rawSlope = (last.y - first.y) / dx;
+        const slope = Math.max(-0.22, Math.min(0.22, rawSlope));
+        const midX = (first.x + last.x) / 2;
+        const avgY = arr.reduce((a, b) => a + b.y, 0) / arr.length;
+
+        let offset = stemUp ? -28 : 28;
+        arr.forEach(n => {
+          const beamAtN = avgY + offset + (n.x - midX) * slope;
+          if (stemUp && beamAtN > n.y - 24) {
+            offset -= (beamAtN - (n.y - 24));
+          } else if (!stemUp && beamAtN < n.y + 24) {
+            offset += ((n.y + 24) - beamAtN);
+          }
+        });
+
+        const stemPoints = arr.map(n => {
+          const sx = stemUp ? n.x + 4.8 : n.x - 4.8;
+          const by = avgY + offset + (sx - midX) * slope;
+          el("line", { x1: sx, y1: n.y, x2: sx, y2: by, stroke: "#14171f", "stroke-width": "1.2" }, svg);
+          return { sx, by, n };
+        });
+
+        const b1 = stemPoints[0];
+        const b2 = stemPoints[stemPoints.length - 1];
+        const dir = stemUp ? 1 : -1;
+
+        el("polygon", {
+          points: `${b1.sx},${b1.by} ${b2.sx},${b2.by} ${b2.sx},${b2.by + 4.2 * dir} ${b1.sx},${b1.by + 4.2 * dir}`,
+          fill: "#14171f"
+        }, svg);
+
+        if (grp.beam === 16) {
+          const gap = 6.5 * dir;
+          el("polygon", {
+            points: `${b1.sx},${b1.by + gap} ${b2.sx},${b2.by + gap} ${b2.sx},${b2.by + gap + 3.8 * dir} ${b1.sx},${b1.by + gap + 3.8 * dir}`,
+            fill: "#14171f"
+          }, svg);
+        } else if (grp.beam === "dot-stub-right") {
+          const stubLen = 11;
+          const sEnd = b2.sx;
+          const sStart = b2.sx - stubLen;
+          const yStart = b2.by - stubLen * slope;
+          const gap = 6.5 * dir;
+          el("polygon", {
+            points: `${sStart},${yStart + gap} ${sEnd},${b2.by + gap} ${sEnd},${b2.by + gap + 3.8 * dir} ${sStart},${yStart + gap + 3.8 * dir}`,
+            fill: "#14171f"
+          }, svg);
+        } else if (grp.beam === "dot-stub-left") {
+          const stubLen = 11;
+          const sStart = b1.sx;
+          const sEnd = b1.sx + stubLen;
+          const yEnd = b1.by + stubLen * slope;
+          const gap = 6.5 * dir;
+          el("polygon", {
+            points: `${sStart},${b1.by + gap} ${sEnd},${yEnd + gap} ${sEnd},${yEnd + gap + 3.8 * dir} ${sStart},${b1.by + gap + 3.8 * dir}`,
+            fill: "#14171f"
+          }, svg);
+        }
+
+        if (grp.tuplet) {
+          const tx = (b1.sx + b2.sx) / 2;
+          const ty = (b1.by + b2.by) / 2 + (stemUp ? -5 : 13);
+          const tup = el("text", {
+            x: tx, y: ty,
+            "font-family": "Georgia, serif",
+            "font-style": "italic",
+            "font-weight": "700",
+            "font-size": "11.5",
+            "text-anchor": "middle",
+            fill: "#14171f"
+          }, svg);
+          tup.textContent = "3";
+        }
+      });
+
+      noteInfos.forEach(ni => {
+        if (ni.acc && ni.group) {
+          const stemUp = ni.group._stemUp;
+          const accY = stemUp ? ni.y + 11.5 : ni.y - 11.5;
+          drawAccent(svg, ni.x, accY);
+        }
+      });
+
+      drawBarline(svg, barEndX, staffTop, m.barline || "single");
+      mX = barEndX;
+    });
+
+    allNoteInfos.forEach((ni, idx) => {
+      if (ni.shiftLine && allNoteInfos[idx + 1]) {
+        const nxt = allNoteInfos[idx + 1];
+        el("line", {
+          x1: ni.x + 7, y1: ni.y,
+          x2: nxt.x - 7, y2: nxt.y,
+          stroke: "#1d4ed8",
+          "stroke-width": "1.6",
+          "stroke-dasharray": "3,2"
+        }, svg);
+      }
+    });
+
+    if (cfg.slurs) {
+      cfg.slurs.forEach(s => {
+        drawSlur(svg, allNoteInfos.slice(s.from, s.to + 1), s);
+      });
+    }
+  }
+
+  // ==================== PAGE 1: 1-OCTAVE SUBDIVISION STAIRCASE ====================
+
+  renderScore("ex1a", {
+    timeSig: ["4", "4"],
+    tempo: { bpm: 60, label: "(Step 1: Quarters)" },
+    topPad: 50, bottomPad: 42,
+    measures: [
+      { items: [
+        { p: "G3", f: "0", bow: "down", str: "G str" },
+        { p: "A3", f: "1", bow: "up" },
+        { p: "B3", f: "2", bow: "down" },
+        { p: "C4", f: "3", bow: "up" }
+      ]},
+      { items: [
+        { p: "D4", f: "0", bow: "down", str: "D str" },
+        { p: "E4", f: "1", bow: "up" },
+        { p: "F#4", f: "2", bow: "down" },
+        { p: "G4", f: "3", bow: "up" }
+      ]},
+      { items: [
+        { p: "F#4", f: "2", bow: "down" },
+        { p: "E4", f: "1", bow: "up" },
+        { p: "D4", f: "0", bow: "down" },
+        { p: "C4", f: "3", bow: "up", str: "G str" }
+      ]},
+      { barline: "repeat-end", items: [
+        { p: "B3", f: "2", bow: "down" },
+        { p: "A3", f: "1", bow: "up" },
+        { p: "G3", f: "0", bow: "down", dur: "h" }
+      ]}
+    ]
+  });
+
+  renderScore("ex1b", {
+    timeSig: ["4", "4"],
+    tempo: { bpm: 60, label: "(Step 2: Eighths)" },
+    topPad: 50, bottomPad: 42,
+    measures: [
+      { items: [
+        { beam: 8, notes: [{ p: "G3", f: "0", bow: "down" }, { p: "A3", f: "1" }] },
+        { beam: 8, notes: [{ p: "B3", f: "2", bow: "up" }, { p: "C4", f: "3" }] },
+        { beam: 8, notes: [{ p: "D4", f: "0" }, { p: "E4", f: "1" }] },
+        { beam: 8, notes: [{ p: "F#4", f: "2" }, { p: "G4", f: "3" }] }
+      ]},
+      { barline: "repeat-end", items: [
+        { beam: 8, notes: [{ p: "F#4", f: "2" }, { p: "E4", f: "1" }] },
+        { beam: 8, notes: [{ p: "D4", f: "0" }, { p: "C4", f: "3" }] },
+        { beam: 8, notes: [{ p: "B3", f: "2" }, { p: "A3", f: "1" }] },
+        { p: "G3", f: "0" }
+      ]}
+    ]
+  });
+
+  renderScore("ex1c", {
+    timeSig: ["4", "4"],
+    tempo: { bpm: 60, label: "(Step 3: Triplets)" },
+    topPad: 54, bottomPad: 42,
+    measures: [
+      { items: [
+        { beam: 8, tuplet: true, notes: [{ p: "G3", f: "0" }, { p: "A3", f: "1" }, { p: "B3", f: "2" }] },
+        { beam: 8, tuplet: true, notes: [{ p: "C4", f: "3" }, { p: "D4", f: "0" }, { p: "E4", f: "1" }] },
+        { beam: 8, tuplet: true, notes: [{ p: "F#4", f: "2" }, { p: "G4", f: "3" }, { p: "F#4", f: "2" }] },
+        { beam: 8, tuplet: true, notes: [{ p: "E4", f: "1" }, { p: "D4", f: "0" }, { p: "C4", f: "3" }] }
+      ]},
+      { barline: "repeat-end", weight: 7, items: [
+        { beam: 8, tuplet: true, notes: [{ p: "B3", f: "2" }, { p: "A3", f: "1" }, { p: "G3", f: "0" }] },
+        { p: "G3", f: "0", dur: "hd", dot: true }
+      ]}
+    ]
+  });
+
+  renderScore("ex1d", {
+    timeSig: ["4", "4"],
+    tempo: { bpm: 60, label: "(Step 4: Sixteenths)" },
+    topPad: 52, bottomPad: 42,
+    measures: [
+      { weight: 16, items: [
+        { beam: 16, notes: [{ p: "G3", f: "0" }, { p: "A3", f: "1" }, { p: "B3", f: "2" }, { p: "C4", f: "3" }] },
+        { beam: 16, notes: [{ p: "D4", f: "0" }, { p: "E4", f: "1" }, { p: "F#4", f: "2" }, { p: "G4", f: "3" }] },
+        { beam: 16, notes: [{ p: "G4", f: "3" }, { p: "F#4", f: "2" }, { p: "E4", f: "1" }, { p: "D4", f: "0" }] },
+        { beam: 16, notes: [{ p: "C4", f: "3" }, { p: "B3", f: "2" }, { p: "A3", f: "1" }, { p: "G3", f: "0" }] }
+      ]},
+      { barline: "repeat-end", weight: 4, items: [
+        { p: "G3", f: "0", dur: "w" }
+      ]}
+    ]
+  });
+
+  // ==================== PAGE 2: BEGINNER FOUNDATIONS (B1-B4) ====================
+
+  renderScore("exb1", {
+    timeSig: ["4", "4"],
+    tempo: { bpm: 56, label: "(Half Notes + Open-String Drone)" },
+    topPad: 50, bottomPad: 42,
+    measures: [
+      { items: [
+        { p: "G3", drone: "D4", f: "0", dur: "h", bow: "down", str: "G + open D" },
+        { p: "A3", drone: "D4", f: "1", dur: "h", bow: "up" }
+      ]},
+      { items: [
+        { p: "B3", drone: "D4", f: "2", dur: "h", bow: "down" },
+        { p: "C4", drone: "D4", f: "3", dur: "h", bow: "up" }
+      ]},
+      { items: [
+        { p: "D4", drone: "G3", f: "0", dur: "h", bow: "down", str: "D + open G" },
+        { p: "E4", drone: "G3", f: "1", dur: "h", bow: "up" }
+      ]},
+      { barline: "repeat-end", items: [
+        { p: "F#4", drone: "G3", f: "2", dur: "h", bow: "down" },
+        { p: "G4", drone: "G3", f: "3", dur: "h", bow: "up", str: "Octave" }
+      ]}
+    ]
+  });
+
+  renderScore("exb2", {
+    timeSig: ["4", "4"],
+    tempo: { bpm: 60, label: "(4 Eighths + 2-Beat Silent Bow Pivot)" },
+    topPad: 52, bottomPad: 40,
+    measures: [
+      { weight: 5, items: [
+        { beam: 8, notes: [{ p: "G3", f: "0", str: "G" }, { p: "A3", f: "1" }, { p: "B3", f: "2" }, { p: "C4", f: "3" }] },
+        { rest: "h", cue: "pivot → D" }
+      ]},
+      { weight: 5, items: [
+        { beam: 8, notes: [{ p: "D4", f: "0", str: "D" }, { p: "E4", f: "1" }, { p: "F#4", f: "2" }, { p: "G4", f: "3" }] },
+        { rest: "h", cue: "pivot → A" }
+      ]},
+      { weight: 5, items: [
+        { beam: 8, notes: [{ p: "A4", f: "0", str: "A" }, { p: "B4", f: "1" }, { p: "C5", f: "↓2" }, { p: "D5", f: "3" }] },
+        { rest: "h", cue: "pivot → E" }
+      ]},
+      { barline: "repeat-end", weight: 5, items: [
+        { beam: 8, notes: [{ p: "E5", f: "0", str: "E" }, { p: "F#5", f: "↓1" }, { p: "G5", f: "↓2" }, { p: "F#5", f: "↓1" }] },
+        { rest: "h", cue: "pivot → G" }
+      ]}
+    ]
+  });
+
+  renderScore("exb3", {
+    timeSig: ["4", "4"],
+    tempo: { bpm: 60, label: "(Loop Each Bar 4×)" },
+    topPad: 56, bottomPad: 42,
+    measures: [
+      { zone: "G str (High 2)", items: [
+        { beam: 8, notes: [{ p: "G3", f: "0" }, { p: "A3", f: "1" }, { p: "B3", f: "2" }, { p: "C4", f: "3" }] },
+        { beam: 8, notes: [{ p: "C4", f: "3" }, { p: "B3", f: "2" }, { p: "A3", f: "1" }, { p: "G3", f: "0" }] }
+      ]},
+      { zone: "D str (High 2)", items: [
+        { beam: 8, notes: [{ p: "D4", f: "0" }, { p: "E4", f: "1" }, { p: "F#4", f: "2" }, { p: "G4", f: "3" }] },
+        { beam: 8, notes: [{ p: "G4", f: "3" }, { p: "F#4", f: "2" }, { p: "E4", f: "1" }, { p: "D4", f: "0" }] }
+      ]},
+      { zone: "A str (Low 2)", items: [
+        { beam: 8, notes: [{ p: "A4", f: "0" }, { p: "B4", f: "1" }, { p: "C5", f: "↓2" }, { p: "D5", f: "3" }] },
+        { beam: 8, notes: [{ p: "D5", f: "3" }, { p: "C5", f: "↓2" }, { p: "B4", f: "1" }, { p: "A4", f: "0" }] }
+      ]},
+      { barline: "repeat-end", zone: "E str (Low 1 & 2)", items: [
+        { beam: 8, notes: [{ p: "E5", f: "0" }, { p: "F#5", f: "↓1" }, { p: "G5", f: "↓2" }, { p: "A5", f: "3" }] },
+        { beam: 8, notes: [{ p: "A5", f: "3" }, { p: "G5", f: "↓2" }, { p: "F#5", f: "↓1" }, { p: "E5", f: "0" }] }
+      ]}
+    ]
+  });
+
+  // Ex B4: Bow Division by Thirds (Frog 1/3, Middle 1/3, Tip 1/3, Whole Bow)
+  renderScore("exb4", {
+    timeSig: ["4", "4"],
+    tempo: { bpm: 60, label: "(Bow Thirds + Whole Bow)" },
+    topPad: 58, bottomPad: 40,
+    measures: [
+      { zone: "Frog 1/3 (Light Wrist)", items: [
+        { p: "G3", f: "0", bow: "down" },
+        { p: "A3", f: "1", bow: "up" },
+        { p: "B3", f: "2", bow: "down" },
+        { p: "C4", f: "3", bow: "up" }
+      ]},
+      { zone: "Middle 1/3 (Balance)", items: [
+        { p: "D4", f: "0", bow: "down" },
+        { p: "E4", f: "1", bow: "up" },
+        { p: "F#4", f: "2", bow: "down" },
+        { p: "G4", f: "3", bow: "up" }
+      ]},
+      { zone: "Tip 1/3 (Index Weight)", items: [
+        { p: "F#4", f: "2", bow: "down" },
+        { p: "E4", f: "1", bow: "up" },
+        { p: "D4", f: "0", bow: "down" },
+        { p: "C4", f: "3", bow: "up" }
+      ]},
+      { barline: "repeat-end", zone: "Whole Bow (Full Core)", items: [
+        { p: "B3", f: "2", bow: "down" },
+        { p: "A3", f: "1", bow: "up" },
+        { p: "G3", f: "0", bow: "down", dur: "h" }
+      ]}
+    ]
+  });
+
+  // ==================== PAGE 3: BROKEN THIRDS & 2/3 OCTAVES ====================
+
+  renderScore("exb5", {
+    timeSig: ["4", "4"],
+    tempo: { bpm: 60, label: "(Broken Thirds — Anchor Lower Fingers)" },
+    topPad: 52, bottomPad: 42,
+    measures: [
+      { weight: 8, items: [
+        { beam: 8, notes: [{ p: "G3", f: "0", bow: "down" }, { p: "B3", f: "2" }] },
+        { beam: 8, notes: [{ p: "A3", f: "1" }, { p: "C4", f: "3" }] },
+        { beam: 8, notes: [{ p: "B3", f: "2" }, { p: "D4", f: "0" }] },
+        { beam: 8, notes: [{ p: "C4", f: "3" }, { p: "E4", f: "1" }] }
+      ]},
+      { weight: 8, items: [
+        { beam: 8, notes: [{ p: "D4", f: "0" }, { p: "F#4", f: "2" }] },
+        { beam: 8, notes: [{ p: "E4", f: "1" }, { p: "G4", f: "3" }] },
+        { beam: 8, notes: [{ p: "G4", f: "3" }, { p: "E4", f: "1" }] },
+        { beam: 8, notes: [{ p: "F#4", f: "2" }, { p: "D4", f: "0" }] }
+      ]},
+      { weight: 8, items: [
+        { beam: 8, notes: [{ p: "E4", f: "1" }, { p: "C4", f: "3" }] },
+        { beam: 8, notes: [{ p: "D4", f: "0" }, { p: "B3", f: "2" }] },
+        { beam: 8, notes: [{ p: "C4", f: "3" }, { p: "A3", f: "1" }] },
+        { beam: 8, notes: [{ p: "B3", f: "2" }, { p: "G3", f: "0" }] }
+      ]},
+      { barline: "repeat-end", weight: 2.2, items: [
+        { p: "G3", f: "0", dur: "w" }
+      ]}
+    ]
+  });
+
+  renderScore("ex2", {
+    timeSig: ["4", "4"],
+    tempo: { bpm: 60, label: "(All 4 Subdivisions)" },
+    topPad: 56, bottomPad: 44,
+    measures: [
+      { items: [
+        { beam: 8, notes: [{ p: "G3", f: "0", str: "G" }, { p: "A3", f: "1" }] },
+        { beam: 8, notes: [{ p: "B3", f: "2" }, { p: "C4", f: "3" }] },
+        { beam: 8, notes: [{ p: "D4", f: "0", str: "D" }, { p: "E4", f: "1" }] },
+        { beam: 8, notes: [{ p: "F#4", f: "2" }, { p: "G4", f: "3" }] }
+      ]},
+      { items: [
+        { beam: 8, notes: [{ p: "A4", f: "0", str: "A" }, { p: "B4", f: "1" }] },
+        { beam: 8, notes: [{ p: "C5", f: "↓2" }, { p: "D5", f: "3" }] },
+        { beam: 8, notes: [{ p: "E5", f: "0", str: "E" }, { p: "F#5", f: "↓1" }] },
+        { beam: 8, notes: [{ p: "G5", f: "↓2" }, { p: "F#5", f: "↓1" }] }
+      ]},
+      { items: [
+        { beam: 8, notes: [{ p: "E5", f: "0" }, { p: "D5", f: "3", str: "A" }] },
+        { beam: 8, notes: [{ p: "C5", f: "↓2" }, { p: "B4", f: "1" }] },
+        { beam: 8, notes: [{ p: "A4", f: "0" }, { p: "G4", f: "3", str: "D" }] },
+        { beam: 8, notes: [{ p: "F#4", f: "2" }, { p: "E4", f: "1" }] }
+      ]},
+      { barline: "repeat-end", weight: 6, items: [
+        { beam: 8, notes: [{ p: "D4", f: "0" }, { p: "C4", f: "3", str: "G" }] },
+        { beam: 8, notes: [{ p: "B3", f: "2" }, { p: "A3", f: "1" }] },
+        { p: "G3", f: "0", dur: "h" }
+      ]}
+    ]
+  });
+
+  renderScore("ex3a-1", {
+    timeSig: ["4", "4"],
+    tempo: { bpm: 60, label: "(Galamian 3-Octave Acceleration)" },
+    topPad: 82, bottomPad: 42,
+    measures: [
+      { items: [
+        { beam: 8, notes: [{ p: "G3", f: "0", pos: "I", str: "G" }, { p: "A3", f: "1" }] },
+        { beam: 8, notes: [{ p: "B3", f: "2" }, { p: "C4", f: "3" }] },
+        { beam: 8, notes: [{ p: "D4", f: "0", str: "D" }, { p: "E4", f: "1" }] },
+        { beam: 8, notes: [{ p: "F#4", f: "2" }, { p: "G4", f: "3" }] }
+      ]},
+      { items: [
+        { beam: 8, notes: [{ p: "A4", f: "4" }, { p: "B4", f: "1", str: "A" }] },
+        { beam: 8, notes: [{ p: "C5", f: "2" }, { p: "D5", f: "1", pos: "III" }] },
+        { beam: 8, notes: [{ p: "E5", f: "2" }, { p: "F#5", f: "3" }] },
+        { beam: 8, notes: [{ p: "G5", f: "4" }, { p: "A5", f: "1", str: "E" }] }
+      ]},
+      { items: [
+        { beam: 8, notes: [{ p: "B5", f: "2" }, { p: "C6", f: "3" }] },
+        { beam: 8, notes: [{ p: "D6", f: "1", pos: "VI" }, { p: "E6", f: "2" }] },
+        { beam: 8, notes: [{ p: "F#6", f: "3" }, { p: "G6", f: "4" }] },
+        { beam: 8, notes: [{ p: "F#6", f: "3" }, { p: "E6", f: "2" }] }
+      ]}
+    ]
+  });
+
+  renderScore("ex3a-2", {
+    timeSig: null,
+    topPad: 68, bottomPad: 42,
+    measures: [
+      { items: [
+        { beam: 8, notes: [{ p: "D6", f: "1" }, { p: "C6", f: "3", pos: "III" }] },
+        { beam: 8, notes: [{ p: "B5", f: "2" }, { p: "A5", f: "1" }] },
+        { beam: 8, notes: [{ p: "G5", f: "4", str: "A" }, { p: "F#5", f: "3" }] },
+        { beam: 8, notes: [{ p: "E5", f: "2" }, { p: "D5", f: "1" }] }
+      ]},
+      { items: [
+        { beam: 8, notes: [{ p: "C5", f: "2", pos: "I" }, { p: "B4", f: "1" }] },
+        { beam: 8, notes: [{ p: "A4", f: "0" }, { p: "G4", f: "3", str: "D" }] },
+        { beam: 8, notes: [{ p: "F#4", f: "2" }, { p: "E4", f: "1" }] },
+        { beam: 8, notes: [{ p: "D4", f: "0" }, { p: "C4", f: "3", str: "G" }] }
+      ]},
+      { barline: "final", weight: 5, items: [
+        { beam: 8, notes: [{ p: "B3", f: "2" }, { p: "A3", f: "1" }] },
+        { p: "G3", f: "0", dur: "hd", dot: true }
+      ]}
+    ]
+  });
+
+  // ==================== PAGE 4: INTERMEDIATE 1 & 2 + 3B + 4D ====================
+
+  renderScore("exi1", {
+    timeSig: ["4", "4"],
+    tempo: { bpm: 56, label: "(sul G — Entire Scale on G String)" },
+    topPad: 58, bottomPad: 44,
+    measures: [
+      { items: [
+        { p: "G3", f: "0", pos: "I", bow: "down", str: "sul G" },
+        { p: "A3", f: "1", bow: "up" },
+        { p: "B3", f: "2", bow: "down" },
+        { p: "C4", f: "3", bow: "up", shiftLine: true }
+      ]},
+      { items: [
+        { p: "D4", f: "1", pos: "IV", bow: "down" },
+        { p: "E4", f: "2", bow: "up" },
+        { p: "F#4", f: "3", bow: "down" },
+        { p: "G4", f: "4", bow: "up" }
+      ]},
+      { items: [
+        { p: "F#4", f: "3", bow: "down" },
+        { p: "E4", f: "2", bow: "up" },
+        { p: "D4", f: "1", bow: "down", shiftLine: true },
+        { p: "C4", f: "3", pos: "I", bow: "up" }
+      ]},
+      { barline: "repeat-end", items: [
+        { p: "B3", f: "2", bow: "down" },
+        { p: "A3", f: "1", bow: "up" },
+        { p: "G3", f: "0", bow: "down", dur: "h" }
+      ]}
+    ]
+  });
+
+  // Ex I2: Beat -> "&" Slide -> Next Beat Arrival (50-60 BPM)
+  renderScore("exi2", {
+    timeSig: ["4", "4"],
+    tempo: { bpm: 54, label: "(Beat 1: Start → '&': Slide ♦ → Beat 2: Arrive)" },
+    topPad: 62, bottomPad: 38,
+    measures: [
+      { zone: "1st-Finger Anchor", weight: 4.5, items: [
+        { p: "A4", f: "0", pos: "I", str: "A" },
+        { p: "B4", f: "1", shiftLine: true },
+        { p: "D5", f: "1", pos: "III" },
+        { p: "E5", f: "2" }
+      ]},
+      { zone: "Ascend: Beat 1 → '&' ♦ → Beat 2", weight: 6.5, items: [
+        { beam: 8, notes: [{ p: "C5", f: "2", pos: "I", shiftLine: true }, { p: "E5", f: "2♦", ghost: true }] },
+        { p: "D5", f: "1", pos: "III" },
+        { beam: 8, notes: [{ p: "E5", f: "2" }, { p: "F#5", f: "3" }] },
+        { p: "G5", f: "4" }
+      ]},
+      { zone: "Descend: Beat 1 → '&' ♦ → Beat 2", weight: 6.5, items: [
+        { beam: 8, notes: [{ p: "D5", f: "1", shiftLine: true }, { p: "B4", f: "1♦", ghost: true }] },
+        { p: "C5", f: "2", pos: "I" },
+        { beam: 8, notes: [{ p: "B4", f: "1" }, { p: "A4", f: "0" }] },
+        { p: "G4", f: "3" }
+      ]},
+      { barline: "repeat-end", zone: "Silent Clean Shift", weight: 6.5, items: [
+        { beam: 8, notes: [{ p: "B4", f: "1" }, { p: "C5", f: "2", shiftLine: true }] },
+        { beam: 8, notes: [{ p: "D5", f: "1", pos: "III" }, { p: "E5", f: "2" }] },
+        { beam: 8, notes: [{ p: "D5", f: "1", shiftLine: true }, { p: "C5", f: "2", pos: "I" }] },
+        { p: "B4", f: "1" }
+      ]}
+    ]
+  });
+
+  renderScore("ex3b", {
+    timeSig: ["4", "4"],
+    tempo: { bpm: 56, label: "(Spot 1: A-string I↔III   |   Spot 2: E-string III↔VI)" },
+    topPad: 72, bottomPad: 38,
+    measures: [
+      { items: [
+        { beam: 8, notes: [{ p: "B4", f: "1", pos: "I", str: "A" }, { p: "C5", f: "2" }] },
+        { beam: 8, notes: [{ p: "D5", f: "1", pos: "III" }, { p: "E5", f: "2" }] },
+        { beam: 8, notes: [{ p: "D5", f: "1" }, { p: "C5", f: "2", pos: "I" }] },
+        { p: "B4", f: "1" }
+      ]},
+      { barline: "repeat-end", items: [
+        { beam: 8, notes: [{ p: "A5", f: "1", pos: "III", str: "E" }, { p: "B5", f: "2" }] },
+        { beam: 8, notes: [{ p: "C6", f: "3" }, { p: "D6", f: "1", pos: "VI" }] },
+        { beam: 8, notes: [{ p: "E6", f: "2" }, { p: "D6", f: "1" }] },
+        { beam: 8, notes: [{ p: "C6", f: "3", pos: "III" }, { p: "B5", f: "2" }] }
+      ]}
+    ]
+  });
+
+  renderScore("ex4d", {
+    timeSig: ["4", "4"],
+    tempo: { bpm: 60, label: "(4/4 Alternating Quarter → Two Eighths)" },
+    topPad: 52, bottomPad: 40,
+    measures: [
+      { items: [
+        { p: "G3", f: "0", bow: "down" },
+        { beam: 8, notes: [{ p: "A3", f: "1", bow: "up" }, { p: "B3", f: "2", bow: "down" }] },
+        { p: "C4", f: "3", bow: "up" },
+        { beam: 8, notes: [{ p: "D4", f: "0", bow: "down" }, { p: "E4", f: "1", bow: "up" }] }
+      ]},
+      { items: [
+        { p: "F#4", f: "2", bow: "down" },
+        { beam: 8, notes: [{ p: "G4", f: "3", bow: "up" }, { p: "F#4", f: "2", bow: "down" }] },
+        { p: "E4", f: "1", bow: "up" },
+        { beam: 8, notes: [{ p: "D4", f: "0", bow: "down" }, { p: "C4", f: "3", bow: "up" }] }
+      ]},
+      { barline: "repeat-end", weight: 5, items: [
+        { p: "B3", f: "2", bow: "down" },
+        { beam: 8, notes: [{ p: "A3", f: "1", bow: "up" }, { p: "G3", f: "0", bow: "down" }] },
+        { p: "G3", f: "0", bow: "up", dur: "h" }
+      ]}
+    ]
+  });
+
+  // ==================== PAGE 5: RHYTHMIC VARIATIONS & 1-OCT SLURS ====================
+
+  renderScore("ex4a", {
+    timeSig: ["4", "4"],
+    tempo: { bpm: 60, label: "(Long–Short)" },
+    topPad: 50, bottomPad: 38,
+    measures: [
+      { items: [
+        { beam: "dot-stub-right", notes: [{ p: "G3", f: "0", dot: true }, { p: "A3", f: "1" }] },
+        { beam: "dot-stub-right", notes: [{ p: "B3", f: "2", dot: true }, { p: "C4", f: "3" }] },
+        { beam: "dot-stub-right", notes: [{ p: "D4", f: "0", dot: true }, { p: "E4", f: "1" }] },
+        { beam: "dot-stub-right", notes: [{ p: "F#4", f: "2", dot: true }, { p: "G4", f: "3" }] }
+      ]},
+      { barline: "repeat-end", items: [
+        { beam: "dot-stub-right", notes: [{ p: "G4", f: "3", dot: true }, { p: "F#4", f: "2" }] },
+        { beam: "dot-stub-right", notes: [{ p: "E4", f: "1", dot: true }, { p: "D4", f: "0" }] },
+        { beam: "dot-stub-right", notes: [{ p: "C4", f: "3", dot: true }, { p: "B3", f: "2" }] },
+        { beam: "dot-stub-right", notes: [{ p: "A3", f: "1", dot: true }, { p: "G3", f: "0" }] }
+      ]}
+    ]
+  });
+
+  renderScore("ex4b", {
+    timeSig: ["4", "4"],
+    tempo: { bpm: 60, label: "(Short–Long)" },
+    topPad: 50, bottomPad: 38,
+    measures: [
+      { items: [
+        { beam: "dot-stub-left", notes: [{ p: "G3", f: "0" }, { p: "A3", f: "1", dot: true }] },
+        { beam: "dot-stub-left", notes: [{ p: "B3", f: "2" }, { p: "C4", f: "3", dot: true }] },
+        { beam: "dot-stub-left", notes: [{ p: "D4", f: "0" }, { p: "E4", f: "1", dot: true }] },
+        { beam: "dot-stub-left", notes: [{ p: "F#4", f: "2" }, { p: "G4", f: "3", dot: true }] }
+      ]},
+      { barline: "repeat-end", items: [
+        { beam: "dot-stub-left", notes: [{ p: "G4", f: "3" }, { p: "F#4", f: "2", dot: true }] },
+        { beam: "dot-stub-left", notes: [{ p: "E4", f: "1" }, { p: "D4", f: "0", dot: true }] },
+        { beam: "dot-stub-left", notes: [{ p: "C4", f: "3" }, { p: "B3", f: "2", dot: true }] },
+        { beam: "dot-stub-left", notes: [{ p: "A3", f: "1" }, { p: "G3", f: "0", dot: true }] }
+      ]}
+    ]
+  });
+
+  renderScore("ex4c", {
+    timeSig: ["4", "4"],
+    tempo: { bpm: 80, label: "(Bar 1: Every 3rd note  |  Bar 2: Every 5th note)" },
+    topPad: 50, bottomPad: 40,
+    measures: [
+      { items: [
+        { beam: 16, notes: [{ p: "G3", acc: true }, { p: "A3" }, { p: "B3" }, { p: "C4", acc: true }] },
+        { beam: 16, notes: [{ p: "D4" }, { p: "E4" }, { p: "F#4", acc: true }, { p: "G4" }] },
+        { beam: 16, notes: [{ p: "G4" }, { p: "F#4", acc: true }, { p: "E4" }, { p: "D4" }] },
+        { beam: 16, notes: [{ p: "C4", acc: true }, { p: "B3" }, { p: "A3" }, { p: "G3", acc: true }] }
+      ]},
+      { barline: "repeat-end", items: [
+        { beam: 16, notes: [{ p: "G3", acc: true }, { p: "A3" }, { p: "B3" }, { p: "C4" }] },
+        { beam: 16, notes: [{ p: "D4" }, { p: "E4", acc: true }, { p: "F#4" }, { p: "G4" }] },
+        { beam: 16, notes: [{ p: "G4" }, { p: "F#4" }, { p: "E4", acc: true }, { p: "D4" }] },
+        { beam: 16, notes: [{ p: "C4" }, { p: "B3" }, { p: "A3" }, { p: "G3", acc: true }] }
+      ]}
+    ]
+  });
+
+  renderScore("ex4e-1", {
+    timeSig: ["4", "4"],
+    tempo: { bpm: 60, label: "(Combined 2, 4 & 8 Quarters per Bow)" },
+    topPad: 50, bottomPad: 58,
+    measures: [
+      { items: [
+        { p: "G3", f: "0", bow: "down" },
+        { p: "A3", f: "1" },
+        { p: "B3", f: "2", bow: "up" },
+        { p: "C4", f: "3" }
+      ]},
+      { items: [
+        { p: "D4", f: "0", bow: "down" },
+        { p: "E4", f: "1" },
+        { p: "F#4", f: "2" },
+        { p: "G4", f: "3" }
+      ]},
+      { items: [
+        { p: "G4", f: "3", bow: "up" },
+        { p: "F#4", f: "2" },
+        { p: "E4", f: "1" },
+        { p: "D4", f: "0" }
+      ]},
+      { barline: "repeat-end", items: [
+        { p: "C4", f: "3" },
+        { p: "B3", f: "2" },
+        { p: "A3", f: "1" },
+        { p: "G3", f: "0" }
+      ]}
+    ],
+    slurs: [
+      { from: 0, to: 1, place: "below", label: "2 / bow" },
+      { from: 2, to: 3, place: "below", label: "2 / bow" },
+      { from: 4, to: 7, place: "below", label: "4 / bow" },
+      { from: 8, to: 15, place: "below", label: "8 / bow (continuous up-bow)" }
+    ]
+  });
+
+  // ==================== PAGE 6: 2-OCTAVE SLURS & TRACKER ====================
+
+  renderScore("ex4e-2a", {
+    timeSig: ["4", "4"],
+    tempo: { bpm: 60, label: "(2-Octave Combined: 2 → 4 → 8 per Bow)" },
+    topPad: 58, bottomPad: 58,
+    measures: [
+      { items: [
+        { p: "G3", f: "0", bow: "down" },
+        { p: "A3", f: "1" },
+        { p: "B3", f: "2", bow: "up" },
+        { p: "C4", f: "3" }
+      ]},
+      { items: [
+        { p: "D4", f: "0", bow: "down" },
+        { p: "E4", f: "1" },
+        { p: "F#4", f: "2" },
+        { p: "G4", f: "3" }
+      ]},
+      { items: [
+        { p: "A4", f: "0", bow: "up" },
+        { p: "B4", f: "1" },
+        { p: "C5", f: "↓2" },
+        { p: "D5", f: "3" }
+      ]},
+      { items: [
+        { p: "E5", f: "0" },
+        { p: "F#5", f: "↓1" },
+        { p: "G5", f: "↓2" },
+        { p: "F#5", f: "↓1" }
+      ]}
+    ],
+    slurs: [
+      { from: 0, to: 1, place: "below", label: "2 / bow" },
+      { from: 2, to: 3, place: "below", label: "2 / bow" },
+      { from: 4, to: 7, place: "below", label: "4 / bow" },
+      { from: 8, to: 15, place: "above", label: "8 / bow" }
+    ]
+  });
+
+  renderScore("ex4e-2b", {
+    timeSig: null,
+    topPad: 54, bottomPad: 56,
+    measures: [
+      { items: [
+        { p: "E5", f: "0", bow: "down" },
+        { p: "D5", f: "3" },
+        { p: "C5", f: "↓2" },
+        { p: "B4", f: "1" }
+      ]},
+      { items: [
+        { p: "A4", f: "0" },
+        { p: "G4", f: "3" },
+        { p: "F#4", f: "2" },
+        { p: "E4", f: "1" }
+      ]},
+      { items: [
+        { p: "D4", f: "0", bow: "up" },
+        { p: "C4", f: "3" },
+        { p: "B3", f: "2" },
+        { p: "A3", f: "1" }
+      ]},
+      { barline: "repeat-end", weight: 2.2, items: [
+        { p: "G3", f: "0", bow: "down", dur: "w" }
+      ]}
+    ],
+    slurs: [
+      { from: 0, to: 7, place: "above", label: "8 / bow" },
+      { from: 8, to: 11, place: "below", label: "4 / bow" }
+    ]
+  });
+
+  // ==================== PAGE 7: LONG TONES, VIBRATO, TRILLS, DETACHE, ORCHESTRA ====================
+
+  // Ex V1: Open-String Long Tones (40-50 BPM, 1 full bow per beat)
+  renderScore("exv1", {
+    timeSig: ["4", "4"],
+    tempo: { bpm: "40–50", label: "(Whole Bow per Beat — Open Strings)" },
+    topPad: 46, bottomPad: 36,
+    measures: [
+      { items: [
+        { p: "G3", f: "0", bow: "down", str: "G str" },
+        { p: "G3", f: "0", bow: "up" },
+        { p: "G3", f: "0", bow: "down" },
+        { p: "G3", f: "0", bow: "up" }
+      ]},
+      { items: [
+        { p: "D4", f: "0", bow: "down", str: "D str" },
+        { p: "D4", f: "0", bow: "up" },
+        { p: "D4", f: "0", bow: "down" },
+        { p: "D4", f: "0", bow: "up" }
+      ]},
+      { items: [
+        { p: "A4", f: "0", bow: "down", str: "A str" },
+        { p: "A4", f: "0", bow: "up" },
+        { p: "A4", f: "0", bow: "down" },
+        { p: "A4", f: "0", bow: "up" }
+      ]},
+      { barline: "repeat-end", items: [
+        { p: "E5", f: "0", bow: "down", str: "E str" },
+        { p: "E5", f: "0", bow: "up" },
+        { p: "E5", f: "0", bow: "down" },
+        { p: "E5", f: "0", bow: "up" }
+      ]}
+    ]
+  });
+
+  // Ex V2: Measured Vibrato Ladder (60 -> 80 BPM, 2 -> 3 -> 4 -> 5 osc/beat)
+  renderScore("exv2", {
+    timeSig: ["4", "4"],
+    tempo: { bpm: 60, label: "(2 → 3 → 4 osc/beat  |  Bar 4: ♩ = 80, 4–5 osc/beat)" },
+    topPad: 50, bottomPad: 32,
+    measures: [
+      { items: [
+        { p: "B3", f: "2", dur: "h", vib: { cycles: 4, label: "2 / beat (2 Hz)" } },
+        { p: "C4", f: "3", dur: "h", vib: { cycles: 4, label: "2 / beat" } }
+      ]},
+      { items: [
+        { p: "E4", f: "1", dur: "h", vib: { cycles: 6, label: "3 / beat (3 Hz)" } },
+        { p: "F#4", f: "2", dur: "h", vib: { cycles: 6, label: "3 / beat" } }
+      ]},
+      { items: [
+        { p: "G4", f: "3", dur: "h", vib: { cycles: 8, label: "4 / beat (4 Hz)" } },
+        { p: "B4", f: "1", dur: "h", vib: { cycles: 8, label: "4 / beat" } }
+      ]},
+      { barline: "repeat-end", items: [
+        { p: "C5", f: "↓2", dur: "h", vib: { cycles: 10, label: "♩=80: 4–5/beat" } },
+        { p: "D5", f: "3", dur: "h", vib: { cycles: 10, label: "5–7 Hz target" } }
+      ]}
+    ]
+  });
+
+  // Ex V3: Metered Trills (Kreutzer No. 2 Style, 60 BPM)
+  renderScore("exv3", {
+    timeSig: ["4", "4"],
+    tempo: { bpm: 60, label: "(Bar 1: Strict 4/beat  |  Bars 2–4: Continuous Even Trills)" },
+    topPad: 48, bottomPad: 32,
+    measures: [
+      { weight: 10, items: [
+        { beam: 16, notes: [{ p: "G3", f: "0" }, { p: "A3", f: "1" }, { p: "G3" }, { p: "A3" }] },
+        { beam: 16, notes: [{ p: "B3", f: "2" }, { p: "C4", f: "3" }, { p: "B3" }, { p: "C4" }] },
+        { beam: 16, notes: [{ p: "D4", f: "0" }, { p: "E4", f: "1" }, { p: "D4" }, { p: "E4" }] },
+        { beam: 16, notes: [{ p: "F#4", f: "2" }, { p: "G4", f: "3" }, { p: "F#4" }, { p: "G4" }] }
+      ]},
+      { weight: 4.5, items: [
+        { p: "A4", f: "0", dur: "h", trill: { w: 58, label: "(0–1)" } },
+        { p: "C5", f: "↓2", dur: "h", trill: { w: 58, label: "(2–3)" } }
+      ]},
+      { weight: 4.5, items: [
+        { p: "E5", f: "0", dur: "h", trill: { w: 58, label: "(0–↓1)" } },
+        { p: "G5", f: "↓2", dur: "h", trill: { w: 58, label: "(2–3)" } }
+      ]},
+      { barline: "repeat-end", weight: 2.5, items: [
+        { p: "G4", f: "3", dur: "w", trill: { w: 72, label: "(3–4)" } }
+      ]}
+    ]
+  });
+
+  // Ex V4: Even Détaché String Crossings (Kreutzer No. 8 Style, 80 BPM)
+  renderScore("exv4", {
+    timeSig: ["4", "4"],
+    tempo: { bpm: 80, label: "(Mid 1/3 — Identical Length, Speed & Contact Point)" },
+    topPad: 48, bottomPad: 32,
+    measures: [
+      { items: [
+        { beam: 8, notes: [{ p: "G3", f: "0", bow: "down" }, { p: "D4", f: "0", bow: "up" }] },
+        { beam: 8, notes: [{ p: "A3", f: "1" }, { p: "D4", f: "0" }] },
+        { beam: 8, notes: [{ p: "B3", f: "2" }, { p: "D4", f: "0" }] },
+        { beam: 8, notes: [{ p: "C4", f: "3" }, { p: "D4", f: "0" }] }
+      ]},
+      { items: [
+        { beam: 8, notes: [{ p: "D4", f: "0" }, { p: "A4", f: "0" }] },
+        { beam: 8, notes: [{ p: "E4", f: "1" }, { p: "A4", f: "0" }] },
+        { beam: 8, notes: [{ p: "F#4", f: "2" }, { p: "A4", f: "0" }] },
+        { beam: 8, notes: [{ p: "G4", f: "3" }, { p: "A4", f: "0" }] }
+      ]},
+      { items: [
+        { beam: 8, notes: [{ p: "F#4", f: "2" }, { p: "A4", f: "0" }] },
+        { beam: 8, notes: [{ p: "E4", f: "1" }, { p: "A4", f: "0" }] },
+        { beam: 8, notes: [{ p: "D4", f: "0" }, { p: "A4", f: "0" }] },
+        { beam: 8, notes: [{ p: "C4", f: "3" }, { p: "D4", f: "0" }] }
+      ]},
+      { barline: "repeat-end", weight: 7, items: [
+        { beam: 8, notes: [{ p: "B3", f: "2" }, { p: "D4", f: "0" }] },
+        { beam: 8, notes: [{ p: "A3", f: "1" }, { p: "D4", f: "0" }] },
+        { beam: 8, notes: [{ p: "G3", f: "0" }, { p: "D4", f: "0" }] },
+        { p: "G3", f: "0" }
+      ]}
+    ]
+  });
+
+  // Ex V5: Orchestra Prep — Counting Rests & Entrances (72-96 BPM)
+  renderScore("exv5", {
+    timeSig: ["4", "4"],
+    tempo: { bpm: "72–96", label: "(Count Rests Silently — Clean Beat-3, Beat-2 & Beat-4 Entrances)" },
+    topPad: 48, bottomPad: 32,
+    measures: [
+      { weight: 2.8, items: [
+        { rest: "w", cue: "Count: 1 – 2 – 3 – 4" }
+      ]},
+      { weight: 5.5, items: [
+        { rest: "h", cue: "1 – 2 (breathe)" },
+        { beam: 8, notes: [{ p: "G3", f: "0", bow: "down" }, { p: "A3", f: "1", bow: "up" }, { p: "B3", f: "2", bow: "down" }, { p: "C4", f: "3", bow: "up" }] }
+      ]},
+      { weight: 6, items: [
+        { rest: "q", cue: "1" },
+        { beam: 8, notes: [{ p: "D4", f: "0", bow: "up" }, { p: "E4", f: "1", bow: "down" }] },
+        { rest: "q", cue: "3" },
+        { beam: 8, notes: [{ p: "F#4", f: "2", bow: "down" }, { p: "G4", f: "3", bow: "up" }] }
+      ]},
+      { barline: "repeat-end", weight: 4.5, items: [
+        { p: "G4", f: "3", bow: "down" },
+        { rest: "q", cue: "2" },
+        { p: "D4", f: "0", bow: "up" },
+        { p: "G3", f: "0", bow: "down" }
+      ]}
+    ]
+  });
+
+  // Populate Progress Log (+2 / +4 BPM steps)
+  const bpms = [44, 50, 56, 60, 64, 68, 72, 76, 80, 84, 88, 92, 96, 100, 108, 120];
+  const tbody = document.getElementById("tracker-body");
+  bpms.forEach(bpm => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><strong>${bpm}</strong></td>` +
+      `<td><span class="box"></span></td>`.repeat(7);
+    tbody.appendChild(tr);
+  });
+})();
+
+function downloadHTML() {
+  const blob = new Blob([document.documentElement.outerHTML], { type: "text/html" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "g3-major-violin-exercises.html";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+</script>
+</body>
+</html>
