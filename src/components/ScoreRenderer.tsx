@@ -396,7 +396,7 @@ export const ScoreRenderer: React.FC<ScoreRendererProps> = ({
         <g transform={`translate(${tempoX}, ${staffTop - 42})`}>
           <ellipse cx={0} cy={0} rx={3.8} ry={2.7} transform="rotate(-20)" fill="#14171f" />
           <line x1={3.4} y1={-0.5} x2={3.4} y2={-13} stroke="#14171f" strokeWidth={1.3} />
-          <text x={8} y={1.5} fontFamily="IBM Plex Mono, monospace" fontSize={9.5} fontWeight={500} fill="#64748B">
+          <text x={8} y={1.5} fontFamily="IBM Plex Mono, monospace" fontSize={12} fontWeight={600} fill="#B45309">
             {`= ${displayTempo ?? system.tempo.bpm}${system.tempo.label ? '  ' + system.tempo.label : ''}`}       
           </text>
         </g>
