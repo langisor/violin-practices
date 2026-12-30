@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import { resolveFingerboardPosition } from '../audio/musicTheory';
 import {
   isBeamGroup,
   type NoteEvaluation,
@@ -26,6 +27,9 @@ interface ComputedNote extends ScoreNote {
   systemNoteIndex: number;
   flatIndex: number;
   stemUp: boolean;
+  stringIndex: number;
+  isOpenString: boolean;
+  isOctave: boolean;
 }
 
 interface ComputedGroup {
@@ -74,6 +78,29 @@ const EVAL_COLOR: Record<string, string> = {
   off: '#B91C1C',
 };
 
+const STRING_NAMES = ['G', 'D', 'A', 'E'] as const;
+const STRING_COLORS = ['#0F766E', '#1D4ED8', '#B45309', '#7C3AED'];
+const OCTAVE_COLOR = '#7C3AED';
+
+function getStringHint(str?: string): string | undefined {
+  return str?.match(/(?:^|\b)(?:sul\s+)?([gdae])(?:\s+str(?:ing)?)?\b/i)?.[1].toUpperCase();
+}
+
+function isVisuallyEncodedStringCue(str?: string): boolean {
+  return !!str && (getStringHint(str) !== undefined || /octave|open\s+[gdae]/i.test(str));
+}
+
+function getNoteColor(
+  note: ComputedNote,
+  evaluation: NoteEvaluation | undefined,
+  isActive: boolean
+): string {
+  if (evaluation && evaluation.status !== 'pending' && evaluation.status !== 'skipped') {
+    return EVAL_COLOR[evaluation.status] || '#14171f';
+  }
+  return isActive ? '#1D4ED8' : STRING_COLORS[note.stringIndex] || '#14171f';
+}
+
 export const ScoreRenderer: React.FC<ScoreRendererProps> = ({
   system,
   systemStartFlatIndex,
@@ -85,8 +112,8 @@ export const ScoreRenderer: React.FC<ScoreRendererProps> = ({
 }) => {
   const layout = useMemo(() => {
     const width = 940;
-    const topPad = system.topPad || 52;
-    const bottomPad = system.bottomPad || 44;
+    const topPad = (system.topPad ?? 52) + 12;
+    const bottomPad = (system.bottomPad ?? 44) + 12;
     const staffTop = topPad;
     const height = staffTop + 36 + bottomPad;
 
@@ -104,7 +131,7 @@ export const ScoreRenderer: React.FC<ScoreRendererProps> = ({
     const tempoX = cursor + 4;
 
     const startX = cursor + 14;
-    const endX = width - 14;
+    const endX = width - 26;
     const totalAvail = endX - startX;
 
     const weights = system.measures.map(
@@ -155,6 +182,13 @@ export const ScoreRenderer: React.FC<ScoreRendererProps> = ({
         const pitch = slot.note.p || 'G3';
         const step = pitchToStep(pitch);
         const ny = staffTop + (8 - step) * STAFF_STEP;
+        const position = resolveFingerboardPosition(pitch, slot.note.f, slot.note.pos, getStringHint(slot.note.str));
+        const isOctave =
+          /octave/i.test(slot.note.str || '') ||
+          (!!slot.note.drone && Math.abs(step - pitchToStep(slot.note.drone)) === 7);
+        const octaveString = isOctave && slot.note.drone
+          ? resolveFingerboardPosition(slot.note.drone, '0').stringIndex
+          : position.stringIndex;
         const ni: ComputedNote = {
           ...slot.note,
           p: pitch,
@@ -165,6 +199,9 @@ export const ScoreRenderer: React.FC<ScoreRendererProps> = ({
           systemNoteIndex: sysNoteIdx,
           flatIndex: systemStartFlatIndex + sysNoteIdx,
           stemUp: step < 4,
+          stringIndex: octaveString,
+          isOpenString: slot.note.f === '0' || position.semitonesFromOpen === 0,
+          isOctave,
         };
         sysNoteIdx++;
         notes.push(ni);
@@ -288,15 +325,15 @@ export const ScoreRenderer: React.FC<ScoreRendererProps> = ({
       {[0, 1, 2, 3, 4].map((i) => (
         <line
           key={i}
-          x1={6}
+          x1={12}
           y1={staffTop + i * 9}
-          x2={width - 6}
+          x2={width - 18}
           y2={staffTop + i * 9}
           stroke="#2b3240"
           strokeWidth={1.05}
         />
       ))}
-      <line x1={6} y1={staffTop} x2={6} y2={staffTop + 36} stroke="#14171f" strokeWidth={1.4} />
+      <line x1={12} y1={staffTop} x2={12} y2={staffTop + 36} stroke="#14171f" strokeWidth={1.4} />
 
       {/* Treble clef */}
       <g transform={`translate(${clefX}, ${staffTop})`}>
@@ -359,7 +396,7 @@ export const ScoreRenderer: React.FC<ScoreRendererProps> = ({
         <g transform={`translate(${tempoX}, ${staffTop - 32})`}>
           <ellipse cx={0} cy={0} rx={3.8} ry={2.7} transform="rotate(-20)" fill="#14171f" />
           <line x1={3.4} y1={-0.5} x2={3.4} y2={-13} stroke="#14171f" strokeWidth={1.3} />
-          <text x={8} y={1.5} fontSize={10.8} fontWeight={700} fill="#14171f">
+          <text x={8} y={1.5} fontFamily="IBM Plex Mono, monospace" fontSize={9.5} fontWeight={500} fill="#64748B">
             {`= ${displayTempo ?? system.tempo.bpm}${system.tempo.label ? '  ' + system.tempo.label : ''}`}
           </text>
         </g>
@@ -425,7 +462,11 @@ export const ScoreRenderer: React.FC<ScoreRendererProps> = ({
                     y1={sp.n.y}
                     x2={sp.sx}
                     y2={sp.by}
-                    stroke={sp.n.flatIndex === activeFlatIndex ? '#1D4ED8' : '#14171f'}
+                    stroke={getNoteColor(
+                      sp.n,
+                      evaluations[sp.n.flatIndex],
+                      sp.n.flatIndex === activeFlatIndex
+                    )}
                     strokeWidth={1.2}
                   />
                 ))}
@@ -480,19 +521,16 @@ export const ScoreRenderer: React.FC<ScoreRendererProps> = ({
             const evalRes = evaluations[ni.flatIndex];
             const isActive = ni.flatIndex === activeFlatIndex;
             const isSelected = ni.flatIndex === selectedFlatIndex;
-
-            const noteColor =
-              evalRes && evalRes.status !== 'pending' && evalRes.status !== 'skipped'
-                ? EVAL_COLOR[evalRes.status] || '#14171f'
-                : isActive
-                ? '#1D4ED8'
-                : '#14171f';
+            const noteColor = getNoteColor(ni, evalRes, isActive);
 
             let droneY: number | null = null;
             let droneStep: number | null = null;
+            let droneColor = '#1D4ED8';
             if (ni.drone) {
               droneStep = pitchToStep(ni.drone);
               droneY = staffTop + (8 - droneStep) * STAFF_STEP;
+              const droneString = resolveFingerboardPosition(ni.drone, '0').stringIndex;
+              droneColor = STRING_COLORS[droneString] || droneColor;
             }
             const highRefY = droneY !== null ? Math.min(ni.y, droneY) : ni.y;
 
@@ -531,7 +569,7 @@ export const ScoreRenderer: React.FC<ScoreRendererProps> = ({
                 className={onNoteClick ? 'cursor-pointer' : undefined}
               >
                 <title>
-                  {`${ni.p}${ni.f ? ` (Finger ${ni.f})` : ''}${evalRes ? ` · ${evalRes.avgCents > 0 ? '+' : ''}${Math.round(evalRes.avgCents)}¢` : ''} — Click to hear`}
+                  {`${ni.p} · ${STRING_NAMES[ni.stringIndex]} string${ni.isOpenString ? ' · open string' : ''}${ni.isOctave ? ' · octave' : ''}${ni.f ? ` · Finger ${ni.f}` : ''}${evalRes ? ` · ${evalRes.avgCents > 0 ? '+' : ''}${Math.round(evalRes.avgCents)}¢` : ''} — Click to hear`}
                 </title>
 
                 {/* Invisible larger click target */}
@@ -546,6 +584,29 @@ export const ScoreRenderer: React.FC<ScoreRendererProps> = ({
                     fill={isActive ? 'rgba(29, 78, 216, 0.16)' : 'rgba(20, 24, 33, 0.08)'}
                     stroke={isActive ? '#1D4ED8' : '#64748b'}
                     strokeWidth={1.1}
+                  />
+                )}
+                {ni.isOpenString && (
+                  <ellipse
+                    cx={ni.x}
+                    cy={ni.y}
+                    rx={8.6}
+                    ry={6.3}
+                    fill="none"
+                    stroke={STRING_COLORS[ni.stringIndex]}
+                    strokeWidth={1.2}
+                    strokeDasharray="1.5 1.5"
+                  />
+                )}
+                {ni.isOctave && (
+                  <circle
+                    cx={ni.x}
+                    cy={ni.y}
+                    r={10.8}
+                    fill="none"
+                    stroke={OCTAVE_COLOR}
+                    strokeWidth={1.35}
+                    strokeDasharray="2 2"
                   />
                 )}
 
@@ -570,9 +631,9 @@ export const ScoreRenderer: React.FC<ScoreRendererProps> = ({
                     rx={5.2}
                     ry={3.65}
                     transform={`rotate(-20 ${ni.x} ${droneY})`}
-                    fill={hollow ? '#ffffff' : '#1d4ed8'}
-                    stroke="#1d4ed8"
-                    strokeWidth={hollow ? 1.7 : 0.6}
+                    fill="#ffffff"
+                    stroke={droneColor}
+                    strokeWidth={1.8}
                   />
                 )}
 
@@ -591,9 +652,9 @@ export const ScoreRenderer: React.FC<ScoreRendererProps> = ({
                     rx={5.2}
                     ry={3.65}
                     transform={`rotate(-20 ${ni.x} ${ni.y})`}
-                    fill={hollow ? '#ffffff' : noteColor}
-                    stroke={noteColor}
-                    strokeWidth={hollow ? 1.85 : 0.6}
+                    fill={ni.isOpenString || hollow ? '#ffffff' : noteColor}
+                    stroke={ni.isOpenString ? STRING_COLORS[ni.stringIndex] : noteColor}
+                    strokeWidth={ni.isOpenString ? 2.2 : hollow ? 1.85 : 0.6}
                   />
                 )}
 
@@ -685,8 +746,8 @@ export const ScoreRenderer: React.FC<ScoreRendererProps> = ({
                 )}
 
                 {/* String cue */}
-                {ni.str && (
-                  <text x={ni.x} y={staffTop + 56} fontSize={9.5} fontWeight={700} textAnchor="middle" fill="#475569">
+                {ni.str && !isVisuallyEncodedStringCue(ni.str) && (
+                  <text x={ni.x} y={staffTop + 60} fontSize={9.5} fontWeight={700} textAnchor="middle" fill="#475569">
                     {ni.str}
                   </text>
                 )}
