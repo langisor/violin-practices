@@ -250,7 +250,7 @@ export default function App() {
       {/* Quiet Editorial Footer */}
       <footer className="border-t border-[#DFE4EC] bg-white no-print">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-xs text-[#525D70]">
-          <span>Arco Studio · Key of G Major (G3–G6) Violin Practice</span>
+          <span>Violin Practices Studio · Key of G Major (G3–G6) Violin Practice</span>
           <span>Local-first storage · Microphone audio stays in your browser</span>
         </div>
       </footer>

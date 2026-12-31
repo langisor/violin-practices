@@ -3,7 +3,7 @@ import { pitchToFreq } from './musicTheory';
 import type { Temperament } from '../types/music';
 
 /**
- * Tone.js-powered conservatory audio engine for Arco Studio:
+ * Tone.js-powered conservatory audio engine for Violin Practices Studio:
  * - Bowed-violin PolySynth routed through spruce-body Filter, EQ3, Vibrato, and Chamber Reverb
  * - Dedicated zero-collision percussion/clave voices for razor-tight metronome & 4-beat count-in
  * - Three-harmonic sympathetic open-string Drone (G3, D4, A4, E5) with click-free pitch ramping
